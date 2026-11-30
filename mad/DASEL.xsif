@@ -1,10 +1,14 @@
 
-! *** OPTICS=AD_ACCEL-11NOV2026s ***
+! *** OPTICS=AD_ACCEL-09DEC2026s ***
 
 ! LCLS2sc DASEL
 
 ! ==============================================================================
 ! Modification History
+! ------------------------------------------------------------------------------
+! 22-NOV-2026, M. Woodley
+!  * modify PCBLRDAS per drawings PF-375-150-74 and SA-375-150-75;
+!    adjust location per L. Borzenets; move to SPD3 beamline (see BSYsc.xsif)
 ! ------------------------------------------------------------------------------
 ! 19-APR-2024, M. Woodley
 !  * change RCDAS11 to XCDAS11; move 0.118 m d/s; remove R0DAS11P and R0DAS11M
@@ -268,13 +272,14 @@
 
 ! drifts
 
-  LPCBLRDAS  := 0.0 !thickness of PCBLRDAS -- to be determined !!!!!
-
   ZDDASBK    := 0.3         !Z-space between consecutive kickers
   ZDDASBLX   := 18.75+3.685 !Z-space between the last kicker and the septum
   ZDDASBLXa  := 5.145       !set for y=5mm at BPM
   ZDDASBLXb  := ZDDASBLX-ZDDASBLXa
-  ZDDASBLXb2 := 0.0         !distance from PCBLRDAS to BLRDAS to be determined !!!!!
+
+  LPCBLRDAS  := 1.0*in2m !thickness of PCBLRDAS (1")
+
+  ZDDASBLXb2 := 0.66472-(LPCBLRDAS+ZBLRDAS)/2
   ZDDASBLXb1 := ZDDASBLXb-ZDDASBLXb2-LPCBLRDAS
 
   LDDASBK1   := ZDDASBK   /COS(ABKRDAS1)
@@ -284,8 +289,6 @@
   LDDASBK5   := ZDDASBK   /COS(ABKRDAS15)
   LDDASBLXa  := ZDDASBLXa /COS(ABKRDAS)
   LDDASBLXb  := ZDDASBLXb /COS(ABKRDAS)
-  LDDASBLXb1 := ZDDASBLXb1/COS(ABKRDAS)
-  LDDASBLXb2 := ZDDASBLXb2/COS(ABKRDAS)
 
   DDASBK1   : DRIF, L=LDDASBK1
   DDASBK2   : DRIF, L=LDDASBK2
@@ -294,8 +297,9 @@
   DDASBK5   : DRIF, L=LDDASBK5
   DDASBLXa  : DRIF, L=LDDASBLXa
   DDASBLXb  : DRIF, L=LDDASBLXb
-  DDASBLXb1 : DRIF, L=LDDASBLXb1
-  DDASBLXb2 : DRIF, L=LDDASBLXb2
+
+  DDASBLXb1 : DRIF, L=ZDDASBLXb1
+  DDASBLXb2 : DRIF, L=ZDDASBLXb2
 
   LDUMPDAS := 0.2032 !dump length = 8" = slug length of PEP2 inj. stoppper
 
@@ -446,24 +450,17 @@
   WOODDOOR_SPA : MARK
 
 ! collimator in front of BLRDAS septum
-! * this collimator should be attached to or be very close to the entrance
-!   of the septum aperture with the non-zero field
-! * the collimator length (thickness) is to be determined !!!!!
-! * it protects against large amplitude errant electrons which may enter
-!   the septum field aperture through turned off SXR and S30XL kickers
-! * the collimator may look like a shielding plate or a jaw covering
-!   the very bottom of the field aperture
-! * only the bottom jaw is needed
-! * it should not interfere with the no-field aperture
-! * the collimator X,Y sizes are relative to the beam center in the septum
-!   field aperture
+! * this collimator is attached to the front face of the septum
+! * the collimator is a shielding plate; thickness is 1"
+! * it protects against large amplitude errant electrons which may strike
+!   the septum's lower core through turned off SXR and/or S30XL kickers
+! * it has a 14 mm ID hole for the field-free aperture
 ! * the vertical size is determined by maximum Y-coordinate of errant electrons
 !   at the septum entrance (=9.487mm measured from unkicked trajectory)
 ! * horizontal size is sufficient for the expected range of the
 !   electron horizontal angles; a larger horizontal size is ok
 
-  PCBLRDAS : RCOL, TYPE="VCOLL", L=LPCBLRDAS/COS(ABKRDAS), &
-                   YSIZE=5.5E-3, XSIZE=10.E-3
+  PCBLRDAS : ECOL, TYPE="PC", L=LPCBLRDAS, XSIZE=0.014/2, YSIZE=0.014/2
 
 ! stage-A dump (reused PEP2 inj. stopper with 8" slug length per Alev)
 
@@ -511,7 +508,7 @@
     BKRDAS3_full,DDASBK3h,DDASBK3h,&
     BKRDAS4_full,DDASBK4 ,&
     BKRDAS5_full,DDASBK5 ,&
-    BKRDAS6_full,DDASBLXa,BPMDAS  ,DDASBLXb1,PCBLRDAS,DDASBLXb2,&
+    BKRDAS6_full,DDASBLXa,BPMDAS  ,DDASBLXb,&
     BLRDAS_full ,RODAS1  ,DDAS1   ,&
                  XCDAS1  ,DDAS2a  ,&
                  YCDAS1  ,DDAS2b  ,&
