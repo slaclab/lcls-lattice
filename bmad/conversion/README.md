@@ -12,12 +12,13 @@
 5. Comment out `e0` and `ei` definitions in `LCLS2sc_master.bmad`.  These are set elsewhere.
 6. Comment out `fracl1` and `fracl1lei` in CM_SWAVE.bmad.  These are set elsewhere.
 7. Comment out `lhhnum` in INJ.bmad.  This is set elsewhere.
-8. Check if beginning twiss in `mad/LCLS2sc_master.xsif` have been updated.  If so, `bmad/master/gunb/beginning_BEGGUNB.bmad` needs to be updated with new BX0, AX0, etc.
-9. Rematch SC ENDL1B using sc_sxr/tao.init q_L1[2:5] and L1[1:6].  L1 data updated from ENDL1B in mad/SC_SXR_GUN_CI
+8. In IHJ.bmad replace `emass` with `m_electron`
+9. Check if beginning twiss in `mad/LCLS2sc_master.xsif` have been updated.  If so, `bmad/master/gunb/beginning_BEGGUNB.bmad` needs to be updated with new BX0, AX0, etc.
+10. Rematch SC ENDL1B using sc_sxr/tao.init q_L1[2:5] and L1[1:6].  L1 data updated from ENDL1B in mad/SC_SXR_GUN_CI
    - Store the updated QC011, QC012, QCM02, and QCM03 settings in `bmad/master/sc/sc_linac_settings.bmad`
-10. If `mad/LCLS2cu_main.mad8` has been updated, manually update `CuH_SC_QUADS.bmad` and `CuS_SC_QUADS.bmad`.
-11. from `$LCLS_LATTICE` run `pytest`
-12. Update plots
+11. If `mad/LCLS2cu_main.mad8` has been updated, manually update `CuH_SC_QUADS.bmad` and `CuS_SC_QUADS.bmad`.
+12. from `$LCLS_LATTICE` run `pytest`
+13. Update plots
    - ./python/scripts/artifacts/make_bmad_plots.py
    - ./python/scripts/artifacts/make_mad_plots.py
    - ./python/scripts/artifacts/residuals.py
