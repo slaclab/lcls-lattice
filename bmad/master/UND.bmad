@@ -1,10 +1,13 @@
 
-! *** OPTICS=AD_ACCEL-11NOV2026s ***
+! *** OPTICS=AD_ACCEL-09DEC2026s ***
 
 ! LCLS2sc undulator and undulator extension
 
 ! ==============================================================================
 ! Modification History
+! ------------------------------------------------------------------------------
+! 09-DEC-2026, M. Woodley
+!  * add final long-period undulator and phase shifter in SXR cell 17
 ! ------------------------------------------------------------------------------
 ! 11-NOV-2026, M. Woodley
 !  * add long-period undulator and phase shifter in SXR cell 18
@@ -427,7 +430,7 @@ gqfsx = intgsx/lqu/10*1.0           !T/m
 gqdsx = -intgsx/lqu/10*1.0           !T/m
 kqfsx = 1.e-9*gqfsx*c_light/gamu/mc2 !m^-2
 kqdsx = 1.e-9*gqdsx*c_light/gamu/mc2 !m^-2
-kqsx47 = -1.509580870972              !-1.843482712046 !Yuri (E=8.0, K=5.48)
+kqsx47 = -1.515252836754              !-1.843482712046 !Yuri (E=8.0, K=5.48)
 
 qsxh16: quadrupole, type = "0.433Q3.1", l = lqu/2, k1 = kqfsx, aperture = rqu
 qsxh17: quadrupole, type = "0.433Q3.1", l = lqu/2, k1 = kqdsx, aperture = rqu
@@ -543,6 +546,7 @@ rfbsx51: monitor, l = lrfbub, type = "CavityX-1"
 ! SXR undulator X-steering coils in undulator segments
 ! ------------------------------------------------------------------------------
 
+xcsu17: hkicker, type = "type-V"
 xcsu18: hkicker, type = "type-V"
 xcsu19: hkicker, type = "type-V"
 xcsu20: hkicker, type = "type-V"
@@ -578,6 +582,7 @@ xcsu47: hkicker, type = "type-V"
 ! SXR undulator Y-steering coils in undulator segments
 ! ------------------------------------------------------------------------------
 
+ycsu17: vkicker, type = "type-V"
 ycsu18: vkicker, type = "type-V"
 ycsu19: vkicker, type = "type-V"
 ycsu20: vkicker, type = "type-V"
@@ -687,6 +692,7 @@ ycsx47: vkicker, type = "type-U"
 ! SXR undulator Beam Loss Monitors (placeholders)
 ! ------------------------------------------------------------------------------
 
+mblms17: marker
 mblms19: marker
 mblms21: marker
 mblms23: marker
@@ -707,7 +713,7 @@ mblms47: marker
 ! SXR undulator inline valves (VAT Series 48?)
 ! ------------------------------------------------------------------------------
 
-! post-SDT 2025
+! as of December 9, 2026
 
 vvsxu21: marker
 vvsxu28: marker
@@ -715,8 +721,6 @@ vvsxu34: marker
 vvsxu35: marker
 vvsxu38: marker
 vvsxu44: marker
-
-dvvsxu: drift, l = 0
 
 ! ------------------------------------------------------------------------------
 ! markers
@@ -763,6 +767,7 @@ muqs47: marker
 
 ! SXR phase shifter centers
 
+mphs17: marker
 mphs18: marker
 mphs19: marker
 mphs20: marker
@@ -985,6 +990,7 @@ bcxss4_svy: null_ele, superimpose, ref=bcxss4, ref_origin=beginning, offset=bcxs
 ! complete SXR undulator segments
 ! ------------------------------------------------------------------------------
 
+umasxh17: umasxh
 umasxh18: umasxh
 umasxh19: umasxh
 umasxh20: umasxh
@@ -1016,7 +1022,7 @@ umasxh45: umasxh
 umasxh46: umasxh
 umasxh47: umasxh
 
-! ------17
+  USEGSX17_full : LINE=(UMASXh17,XCSU17,YCSU17,UMASXh17)
   USEGSX18_full : LINE=(UMASXh18,XCSU18,YCSU18,UMASXh18)
   USEGSX19_full : LINE=(UMASXh19,XCSU19,YCSU19,UMASXh19)
   USEGSX20_full : LINE=(UMASXh20,XCSU20,YCSU20,UMASXh20)
@@ -1048,12 +1054,11 @@ umasxh47: umasxh
   USEGSX46_full : LINE=(UMASXh46,XCSU46,YCSU46,UMASXh46)
   USEGSX47_full : LINE=(UMASXh47,XCSU47,YCSU47,UMASXh47)
 
-dusegs17h: drift, l = ldusegs/2
 dusegs48h: drift, l = ldusegs/2
 dusegs49h: drift, l = ldusegs/2
  !DUSEGS50h : DRIF, L=LDUSEGS/2
 
-  DUSEGS17 : LINE=(DUSEGS17h,DUSEGS17h)
+  USEGSX17 : LINE=(DTSXU,USEGSX17_full,DTSXU)
   USEGSX18 : LINE=(DTSXU,USEGSX18_full,DTSXU)
   USEGSX19 : LINE=(DTSXU,USEGSX19_full,DTSXU)
   USEGSX20 : LINE=(DTSXU,USEGSX20_full,DTSXU)
@@ -1092,7 +1097,7 @@ dusegs49h: drift, l = ldusegs/2
 ! complete SXR undulator phase shifters
 ! ------------------------------------------------------------------------------
 
-dpssx17h: drift, l = lpssxh
+pssxh17: pssxh
 pssxh18: pssxh
 pssxh19: pssxh
 pssxh20: pssxh
@@ -1127,6 +1132,7 @@ dpssx48h: drift, l = lpssxh
 dpssx49h: drift, l = lpssxh
 dpssx50h: drift, l = lpssxh
 
+  PSSXh17_full : LINE=(PSSXh17,MPHS17,PSSXh17)
   PSSXh18_full : LINE=(PSSXh18,MPHS18,PSSXh18)
   PSSXh19_full : LINE=(PSSXh19,MPHS19,PSSXh19)
   PSSXh20_full : LINE=(PSSXh20,MPHS20,PSSXh20)
@@ -1594,14 +1600,13 @@ due1ab2: drift, l = due1ab[l]-due1ab1[l]
 ! SXR cell interspace definitions
 ! ------------------------------------------------------------------------------
 
-  DPSSX17 : LINE=(DPSSX17h,DPSSX17h)
   DPSSX35 : LINE=(DPSSX35h,DPSSX35h)
   DPSSX47 : LINE=(DPSSX47h,DPSSX47h)
   DPSSX48 : LINE=(DPSSX48h,DPSSX48h)
   DPSSX49 : LINE=(DPSSX49h,DPSSX49h)
   DPSSX50 : LINE=(DPSSX50h,DPSSX50h)
 
-  SXBRK17 : LINE=(DU3s,DPSSX17,DU4s,DU5s,QSXh17_full,DU6s,RFBSX17,DU7s)
+  SXBRK17 : LINE=(DU3s,PSSXh17_full,DU4s,DU5s,QSXh17_full,DU6s,RFBSX17,DU7s)
   SXBRK18 : LINE=(DU3s,PSSXh18_full,DU4s,DU5s,QSXh18_full,DU6s,RFBSX18,DU7s)
   SXBRK19 : LINE=(DU3s,PSSXh19_full,DU4s,DU5s,QSXh19_full,DU6s,RFBSX19,DU7s)
   SXBRK20 : LINE=(DU3s,PSSXh20_full,DU4s,DU5s,QSXh20_full,DU6s,RFBSX20,DU7s)
@@ -1640,7 +1645,7 @@ due1ab2: drift, l = due1ab[l]-due1ab1[l]
 ! SXR cell definitions
 ! ------------------------------------------------------------------------------
 
-  SXCEL17 : LINE=(SXR17BEG,DU1s,        DU2s,DUSEGS17,SXBRK17,SXR17END) !Q+RFBPM
+  SXCEL17 : LINE=(SXR17BEG,DU1s,MBLMS17,DU2s,USEGSX17,SXBRK17,SXR17END) !long
   SXCEL18 : LINE=(SXR18BEG,DU1s,        DU2s,USEGSX18,SXBRK18,SXR18END) !long
   SXCEL19 : LINE=(SXR19BEG,DU1s,MBLMS19,DU2s,USEGSX19,SXBRK19,SXR19END) !long
   SXCEL20 : LINE=(SXR20BEG,DU1s,        DU2s,USEGSX20,SXBRK20,SXR20END) !long
@@ -1698,7 +1703,7 @@ tcx01b: crab_cavity, rf_frequency = xbandf * 1e6, type = "TRANS_DEFL", l = 1.5/2
 ! note: the below K-values are for SC beam; the settings for Cu beam are
 ! in the "LCLS2cu_main.mad8" file
 
-kque1b = 0.321283101112 ! 0.325725075565 !Yuri (E=8.0, K=5.48)
+kque1b = 0.321368183744 ! 0.325725075565 !Yuri (E=8.0, K=5.48)
 kque2b = -0.144356640751 !Yuri (E=8.0, K=5.48)
 
 que1b: quadrupole, type = "2Q10", l = lqr/2, k1 = kque1b, aperture = rqr
@@ -3385,7 +3390,7 @@ tcx02: crab_cavity, rf_frequency = xbandf * 1e6, type = "TRANS_DEFL", l = 1.0/2 
 ! note: the below K-values are for SC beam; the settings for Cu beam are
 ! in the "LCLS2cu_main.mad8" file
 
-kque1 = 0.168949125104 ! 0.169109252491 !Yuri (E=8.0, K=2.0)
+kque1 = 0.168949125077 ! 0.169109252491 !Yuri (E=8.0, K=2.0)
 kque2 = -0.137840816238 !Yuri (E=8.0, K=2.0)
 
 que1: quadrupole, type = "3.25Q20", l = lqd/2, k1 = kque1, aperture = rqd
