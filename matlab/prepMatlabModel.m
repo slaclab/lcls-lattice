@@ -1,5 +1,5 @@
 
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 
 % prepare files per makeMatlabModel.m comments:
 % - uncomment SUBROUTINES in LCLS2cu_main.mad8 and LCLS2sc_main.mad8
@@ -9,7 +9,7 @@
 % - change mirrors from MULT to INST in SXTES.xsif and HXTES.xsif
 % - check that L1.xsif (etc) is being CALLed, not L1e.xsif (etc)
 
-optics='11NOV2026s';
+optics='09DEC2026s';
 d=['\\wsl.localhost\Ubuntu\home\mdw\AD_ACCEL\',optics,'\mad'];
 
 fname='LCLS2sc_main.mad8';

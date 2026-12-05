@@ -1,7 +1,7 @@
 function beamLine=model_beamLineLCLS2sc()
 %
 % -----------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % -----------------------------------------------------------------------------
 %
 % beamLine=model_beamLineLCLS2sc();
@@ -136,7 +136,7 @@ E      = exp(1);
 EMASS  = 0.510998902e-3; % electron rest mass [GeV]
 PMASS  = 0.938271998;    % proton rest mass [GeV]
 CLIGHT = 2.99792458e8;   % speed of light [m/s]
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % ==============================================================================
 % Modification History
 % ------------------------------------------------------------------------------
@@ -542,7 +542,7 @@ INTGHX =  30.0 ;%kG
 % ------------------------------------------------------------------------------
 % element and line definitions
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % ==============================================================================
 % Modification History
 % ------------------------------------------------------------------------------
@@ -729,7 +729,7 @@ AYEDH =   1.084608326581;
 % ==============================================================================
 % load lattice definitions
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc common parameters
 % ==============================================================================
 % Modification History
@@ -1095,7 +1095,7 @@ ENDCLTS={'mo' 'ENDCLTS' 0 []}';
 BEGBSYA_2={'mo' 'BEGBSYA_2' 0 []}';
 ENDBSYA_2={'mo' 'ENDBSYA_2' 0 []}';
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS-II-HE linacs: L0, L1, L2, L3, L4, L0LEI
 % ==============================================================================
 % Modification History
@@ -3486,7 +3486,7 @@ CMFODO2=[QFCMFODO2,DCMFODO,QDCMFODO2,QDCMFODO2,DCMFODO,QFCMFODO2];
 CMFODO3=[QFCMFODO3,DCMFODO,QDCMFODO3,QDCMFODO3,DCMFODO,QFCMFODO3];
 CMFODO4=[QFCMFODO4,DCMFODO,QDCMFODO4,QDCMFODO4,DCMFODO,QFCMFODO4];
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc post laser heater diagnostic beamline
 % ==============================================================================
 % Modification History
@@ -3885,7 +3885,7 @@ SCDG010=[XCDG010,YCDG010];
 DIAG0=[BEGDIAG0,BKRDG0_FULL,RODG0K,DKV0A,BPMDG000,DKV0B,M1DG0,BLRDG0_FULL,RODG0L,DQB01A,RFBDG001,DQB01B,XCDG001,DQB01C,QDG001_FULL,DQB02A,YCDG001,DQB02B,QDG002_FULL,DQB03A,XCDG002,DQB03B,QDG003_FULL,DQB04A,YCDG002,DQB04B,BXDG0_FULL,CNTDG0,M2DG0,DDG003,QDG004_FULL,DDG004A,SCDG003,DDG004B,QDG005_FULL,DDG005A,SCDG005,DDG005B,QDG006_FULL,DDG006A,TCYDG0_FULL,DDG006B,BPMDG0RF,DDG006C,TCXDG0_FULL,DDG006D,QDG007_FULL,DDG007,QDG008_FULL,DDG008A,SCDG008,DDG008B,QDG009_FULL,DDG009A,OTRDG01_FULL,DDG009B,RFBDG002,DDG009C,OTRDG02,DDG009D,WSDG01,DDG009E,OTRDG03_FULL,DDG009F,QDG010_FULL,DDG010A,SCDG010,DDG010B,QDG011_FULL,DDG011A,RFBDG003,DDG011B,BYDG0_FULL,DDG012A,BPMDG012,DDG012B,OTRDG04,DDG012C,FCDG0DU,ENDDIAG0];
 %ENDCOMMENT
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc injector: gun to start of L1 linac
 % ==============================================================================
 % Modification History
@@ -4596,7 +4596,7 @@ COL0=[BEGCOL0,DBKRDG0A,DBKRDG0B,DC000AA,BPMDG000,DC000AB,DBLRDG0A,DBLRDG0B,DC000
 C0FODOF=[QFCOLL0,DCOLL0,QDCOLL0,QDCOLL0,DCOLL0,QFCOLL0];
 C0FODOD=[QDCOLL0,DCOLL0,QFCOLL0,QFCOLL0,DCOLL0,QDCOLL0];
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc injector #2: from CATHODELEI to merge with original LCLS-II injector
 %   (diagnostic line, spectrometer line, and dump line in DIAGI.xsif)
 % ==============================================================================
@@ -5053,7 +5053,7 @@ LEI_2_PLOT=[BEGLEI_2,BXDLI1,DDLI0A,SDLI1,SDLI1,DDLI0B,QDLI1,QDLI1,DDLI1A,CEDLI,D
 %ENDCOMMENT
 LEI=[LEI_1,LEI_2];
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc injector diagnostic beamline
 % ==============================================================================
 % Modification History
@@ -5265,7 +5265,7 @@ QDGI08_FULL=[QDGI08,BPMDGI08,QDGI08];
 DIAGIS=[BEGDIAGIS,DBXDLI1A,DBXDLI1B,DDGI00,QDGI01_FULL,DDGI01A,XCDGI01,DDGI01B,QDGI02_FULL,DDGI02A,YCDGI02,DDGI02B,QDGI03_FULL,DDGI03A,XCDGI03,DDGI03B,QDGI04_FULL,DDGI04A,YCDGI04,DDGI04B,RFBDGIW1,DDGI04C,WSDGI1,DDGI04D,QDGI05_FULL,DDGI05A,XCDGI05,DDGI05B,RFBDGIW2,DDGI05C,WSDGI2,DDGI05D,OTRDGI2,DDGI05E,QDGI06_FULL,DDGI06A,YCDGI06,DDGI06B,RFBDGIW3,DDGI06C,WSDGI3,DDGI06D,QDGI07_FULL,DDGI07A,XCDGI07,DDGI07B,RFBDGIW4,DDGI07C,WSDGI4,DDGI07D,YCDGI08,DDGI07E,QDGI08_FULL,DDGI08A,RFBDGI01,DDGI08B,BYDGIS_FULL,DDGI09A,BPMDGI09,DDGI09B,OTRDGI1_FULL,DDGI09C,BYDGID_FULL,DDGI10A,IMDGI1,DDGI10B,DUMPFACEI,DDUMPI,BTMDUMPI,ENDDIAGIS];
 %ENDCOMMENT
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc bunch compressor chicane #1
 % ==============================================================================
 % Modification History
@@ -5633,7 +5633,7 @@ COL1=[BEGCOL1,QC101_FULL,DC101A,IM11B,DC101B,XCC101,DC101C,YCC101,DC101D,BZC1,DC
 %ENDCOMMENT
 C1FODO=[QFCOLL1,DCOLL1,QDCOLL1,QDCOLL1,DCOLL1,QFCOLL1];
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc bunch compressor chicane #2
 % ==============================================================================
 % Modification History
@@ -5910,7 +5910,7 @@ EMIT2_2=[DE202B,QE203_FULL,DE203A,YCE203,DE203B,QE204_FULL,DE204A,XCE204,DE204B,
 EMIT2=[EMIT2_1,EMIT2_2];
 %ENDCOMMENT
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc sector 10 dogleg plus match to bypass line
 % ==============================================================================
 % Modification History
@@ -6400,10 +6400,13 @@ MTCH1=[DLCCP,CCDLD,DL0PA,OTR31_FULL,DL0PB,XCL1P,DL0PC,QL1P_FULL,DL1PA,BPML1P,DL1
 DLBM=[BEGDOG,DBDM0,CCDLU,DBDM1,DLBP,MTCH1,ENDDOG];
 BFODO=[QBPF,DBP,DBP,QBPD,QBPD,DBP,DBP,QBPF];
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc 3-way spreader system
 % ==============================================================================
 % Modification History
+% ------------------------------------------------------------------------------
+% 09-DEC-2026, M. Woodley
+%  * undefer OTRSPDMP per Y. Ding
 % ------------------------------------------------------------------------------
 % 03-JUN-2024, M. Woodley
 %  * de-scope XCSP0D and YCSP0D
@@ -7466,7 +7469,7 @@ IMBCSD1={'mo' 'IMBCSD1' 0 []}';%BCS ACM triplet in SPD
 IMBCSD2={'mo' 'IMBCSD2' 0 []}';%BCS ACM triplet in SPD
 BTMSPDMP={'mo' 'BTMSPDMP' 0 []}';%Burn-Through-Monitor behind BSY dump
 WSSP1D={'mo' 'WSSP1D' 0 []}';%to measure beam size and energy before BSY dump
-OTRSPDMP={'dr' '' 0 []}';%OTR screen before BSY dump
+OTRSPDMP={'mo' 'OTRSPDMP' 0 []}';%OTR screen before BSY dump
 % BSY wooden door
 WOODDOOR_SPH={'mo' 'WOODDOOR_SPH' 0 []}';
 WOODDOOR_SPD={'mo' 'WOODDOOR_SPD' 0 []}';
@@ -7591,7 +7594,7 @@ SPRDKSBDC=[DSPDC1,BYSPS_FULL,DSPDC2A,BPMSPS,DSPDC2B,BLXSPS_FULL];
 BDES =  BLSPDC;
 IDES =  47.04*BDES+671*BDES^3;
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc transport from Cu-linac to SXR
 % ==============================================================================
 % Modification History
@@ -7673,19 +7676,19 @@ THCUS2 =   0.0;
 PHCUS2 =   0.0;
 PSCUS2 =   0.0;
 % Twiss at BEGCLTS
-TBXCUS1 =  28.945496470749 ;%28.945496470749 28.876344216157
-TAXCUS1 =  -0.123190205855 ;%-0.123190205851 -0.121903975456
-TBYCUS1 =  51.706183323104 ;%51.706183323104 51.660706435297
-TAYCUS1 =   0.732351562752 ;% 0.732351562769  0.734282986754
+TBXCUS1 =  29.01471550718  ;%28.945496470749
+TAXCUS1 =  -0.12448726772  ;%-0.123190205855
+TBYCUS1 =  51.751719601374 ;%51.706183323104
+TAYCUS1 =   0.73041884003  ;% 0.732351562752
 % ------------------------------------------------------------------------------
 % quads (Cu-linac energy is limited to 10 GeV)
-KQCUS1 =   0.492304901598 ;% 0.492301083442
-KQCUS2 =  -0.42372630071  ;%-0.423725532633
-KQCUS3 =  -0.302090375285 ;%-0.302178033899
-KQCUS4 =   2.373122761156 ;% 2.373575024421
-KQCUS5 =  -1.403497984975 ;%-1.403085332093
-KQCUS9 =  -0.466314925165 ;%-0.466182983275
-KQCUS10 =   0.497827032681 ;% 0.497799313527
+KQCUS1 =   0.49230854801  ;% 0.492304901598
+KQCUS2 =  -0.423726381645 ;%-0.42372630071 
+KQCUS3 =  -0.302003754452 ;%-0.302090375285
+KQCUS4 =   2.372675841026 ;% 2.373122761156
+KQCUS5 =  -1.403907737927 ;%-1.403497984975
+KQCUS9 =  -0.466445982682 ;%-0.466314925165
+KQCUS10 =   0.497854530905 ;% 0.497827032681
 KQCUS6 =   KQCUS5;
 KQCUS7 =   KQCUS4;
 KQCUS8 =   KQCUS3;
@@ -7972,7 +7975,7 @@ KCUSXRB=[CNTCUS1,ROCUS1,DCUS1A,DBRCCUS1,DBRCCUS1,DCUS1B,DBRCCUS2,DBRCCUS2,CNTCUS
 KCUSXR=[KCUSXRA,KCUSXRB];
 DLCUSXR=[DCUS1C,QCUS1_FULL,DCUS2A,BPMCUS1,DCUS2B,XCCUS1,DCUS2C,QCUS2_FULL,DCUS3A,BPMCUS2,DCUS3B,YCCUS2,DCUS3C,BPMCUS3,DCUS3D,QCUS3_FULL,DCUS4A,YCCUS3,DCUS4B,DCUS4C,QCUS4_FULL,DCUS5A,XCCUS4,DCUS5B,BYCUS1_FULL,CNTCUS3,ROCUS3,DCUS6A,DCUS6B,QCUS5_FULL,DCUS7,MIDCUSXR,DCUS7,QCUS6_FULL,DCUS8A,YCCUS6,DCUS8B,ROCUS4,BYCUS2_FULL,CNTCUS4,DCUS9A,DCUS9B,QCUS7_FULL,DCUS10A,XCCUS7,DCUS10B,BPMCUS8,DCUS10C,QCUS8_FULL,DCUS11A,YCCUS8,DCUS11B1,STCLTS,BTMCLTS,DCUS11B2,BPMCUS9,DCUS11C,QCUS9_FULL,DCUS12A,YCCUS9,DCUS12B,XCCUS10,DCUS12C,BPMCUS10,DCUS12D,QCUS10_FULL,DCUS13,ROCUS2,BRCUS1_FULL,CNTCUS2];
 CUSXR=[BEGCUSXR,KCUSXR,DLCUSXR,ENDCUSXR];
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc A-line
 % ==============================================================================
 % Modification History
@@ -8522,7 +8525,7 @@ ESA=[ESAU,ESAD];
 % ------------------------------------------------------------------------------
 BSYADUMP=[BEGBSYA,BRAM1_FULL,ROLL2,DAMQ10,Q10_FULL,LD105,Q11_FULL,D106,BEGB,B11_FULL,D107,B12_FULL,LD108,B13_FULL,D109,B14_FULL,LD110,B15_FULL,D111,B16_FULL,LD112,Q19_FULL,LD113,Q20_FULL,LD114,B21_FULL,D115,B22_FULL,LD116,B23_FULL,D117,B24_FULL,LD118,B25_FULL,D119,B26_FULL,MARC,ROLL3,ENDB,LD120,Q27_FULL,D121,SQ27P5_FULL,D122,Q28_FULL,LD123,Q30_FULL,LD124,Q38_FULL,D125,ENDBSYA,BEGESA,ALWALL,NOTCHBEG,D126,IV40,D127,A3C1A,D127A,NOTCHEND,ALCOVEBEG,D128,A3C1B,D129A,MADET,D129B,D130A,MADUMP];
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc bypass line, plus match to LTU
 % ==============================================================================
 % Modification History
@@ -9070,10 +9073,14 @@ BYPM2=[D2Q4MBA,PCBP33,D2Q4MBB,STBP34A,BTMBP34A,D2Q4MBC,STBP34B,BTMBP34B,D2Q4MBD,
 BYPM=[BYPM1,BRCUS1A,BRCUS1B,MRGCUSXR,BYPM2];
 BYPASS=[FODOL,BYPM];
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc LTU and dump
 % ==============================================================================
 % Modification History
+% ------------------------------------------------------------------------------
+% 09-DEC-2026, M. Woodley
+%  * VV999B relocated (~ 4 mm upstream) per ID-375-045-10 (Beamline Boundaries
+%    PRD not updated)
 % ------------------------------------------------------------------------------
 % 03-SEP-2026, M. Woodley
 %  * add INST "VPIO332" in LTUS (between QDL15 and QDL16) per F.-J. Decker
@@ -10440,10 +10447,10 @@ ECELLB=[QE31B,DQEC,DQEC,QE32B,QE32B,DQEC,DQEC,QE31B];
 % ------------------------------------------------------------------------------
 % note: the below K-values are for SC beam; the settings for Cu beam are
 %       in the "LCLS2cu_main.mad8" file
-KQUM1B =   0.87935939831  ;% 0.868240397012
-KQUM2B =  -0.80585772871  ;%-0.778460543064
-KQUM3B =   0.707497860888 ;% 0.707306415123
-KQUM4B =  -0.767717846745 ;%-0.788282718815
+KQUM1B =   0.891158756438 ;% 0.87935939831 
+KQUM2B =  -0.83167364172  ;%-0.80585772871 
+KQUM3B =   0.700133424306 ;% 0.707497860888
+KQUM4B =  -0.73391136139  ;%-0.767717846745
 QUM1B={'qu' 'QUM1B' LQE/2 [KQUM1B 0]}';
 QUM2B={'qu' 'QUM2B' LQE/2 [KQUM2B 0]}';
 QUM3B={'qu' 'QUM3B' LQE/2 [KQUM3B 0]}';
@@ -10479,8 +10486,8 @@ DW2TDUNDB={'dr' '' 3.001537+0.060429 []}';%drift from BTH/UH wall-2 to TDUNDB u/
 DTDUND1={'dr' '' 0.855853 []}';%from u/s TDUND flange to TDUND center
 DTDUND2={'dr' '' 0.347853 []}';%from TDUND center to d/s TDUND flange
 DPCMUON={'dr' '' 0.031498 []}';
-DMUON1B={'dr' '' 0.154859+0.05-0.060429+0.117 []}';
-DMUON3B={'dr' '' 0.310592-0.05-0.117 []}';
+DMUON1B={'dr' '' 0.154859+0.05-0.060429+0.117-0.004029 []}';
+DMUON3B={'dr' '' 0.310592-0.05-0.117+0.004029 []}';
 DW2TDUNDB1={'dr' '' 1.185 []}';%drift from BTH/UH wall-2 to RFBSX14
 DW2TDUNDB2={'dr' '' DW2TDUNDB{3}-DW2TDUNDB1{3}-LRFBUB []}';%drift from RFBSX14 to TDUNDB u/s flange
 BPMUM1B={'mo' 'BPMUM1B' 0 []}';
@@ -10775,10 +10782,10 @@ CC36=[CC36BEG,BCX361_FULL,DCC36O,BCX362_FULL,DCC36I,BCX363_FULL,DCC36O,BCX364_FU
 % ------------------------------------------------------------------------------
 % BSY upstream of the scH merge bend (BXSP1H)
 % ------------------------------------------------------------------------------
-KQ30701 =  -0.396097058204 ;%-0.396146596392
-KQ30801 =   0.47901292428  ;% 0.479542395017
-KQ50Q1 =  -0.230174572149 ;%-0.230603428731
-KQ50Q2 =   0.100945330946 ;% 0.101296579919
+KQ30701 =  -0.396047453913 ;%-0.396097058204
+KQ30801 =   0.478483844767 ;% 0.47901292428 
+KQ50Q1 =  -0.22974547333  ;%-0.230174572149
+KQ50Q2 =   0.100594421881 ;% 0.100945330946
 Q50Q1={'qu' 'Q50Q1' LQR/2 [KQ50Q1 0]}';
 Q50Q2={'qu' 'Q50Q2' 0.162151 [KQ50Q2 0]}';
 LDBSY01 =  5.995 ;%from beginning of BSY to Station 100
@@ -10844,11 +10851,11 @@ S100SXR=[S100SXRA,S100SXRB];
 % ------------------------------------------------------------------------------
 % note: the K-values below are for SC beam; the settings for Cu beam are
 % in the "LCLS2cu_main.mad8" file
-KQ50Q3 =   0.437511021141 ;% 0.426937957729 
-KQ4 =  -0.218137495511 ;%-0.219608310249
-KQ5 =   0.110648337873 ;% 0.11024564993
-KQ6 =  -0.106093050264 ;%-0.109735122471
-KQA0 =   0.096139190896 ;% 0.096565286297
+KQ50Q3 =   0.437311589216 ;% 0.437511021141  
+KQ4 =  -0.218085016047 ;%-0.218137495511 
+KQ5 =   0.110628878929 ;% 0.110648337873 
+KQ6 =  -0.106093889597 ;%-0.106093050264 
+KQA0 =   0.096140999825 ;% 0.096139190896 
 Q50Q3={'qu' 'Q50Q3' 0.143254 [KQ50Q3 0]}';
 Q4={'qu' 'Q4' LQF/2 [KQ4 0]}';
 Q5={'qu' 'Q5' LQF/2 [KQ5 0]}';
@@ -10965,9 +10972,9 @@ BSYH=[BEGBSYH,DBSY52D,Q50Q3_FULL,DBSY53A,BPMBSYQ3,RFBBSYQ3,DBSY53B,DBSY53C,XCBSY
 % HXR VBEND
 % ------------------------------------------------------------------------------
 KQVM1 =  -0.33743727324;
-KQVM2 =   0.23657725939;
-KQVM3 =   0.715150825178;
-KQVM4 =  -0.681650171008;
+KQVM2 =   0.236577259391;
+KQVM3 =   0.715150825177;
+KQVM4 =  -0.681650171007;
 QVM1={'qu' 'QVM1' LQF/2 [KQVM1 0]}';
 QVM2={'qu' 'QVM2' LQF/2 [KQVM2 0]}';
 QVM3={'qu' 'QVM3' LQF/2 [KQVM3 0]}';
@@ -11326,10 +11333,10 @@ DOGLG2B=[DL23,TRIP3,SS3,DL24,TRIP4];
 % ------------------------------------------------------------------------------
 % HXR emittance diagnostic
 % ------------------------------------------------------------------------------
-KQEM1 =  -0.390828157113 ;%-0.390828157037
-KQEM2 =   0.432215882156 ;% 0.432215882104
-KQEM3 =  -0.593433627385 ;%-0.593433627421
-KQEM4 =   0.420485128003 ;% 0.420485127988
+KQEM1 =  -0.390828157152 ;%-0.390828157113
+KQEM2 =   0.432215881788 ;% 0.432215882156
+KQEM3 =  -0.593433627554 ;%-0.593433627385
+KQEM4 =   0.420485128461 ;% 0.420485128003
 QEM1={'qu' 'QEM1' LQA/2 [KQEM1 0]}';
 QEM2={'qu' 'QEM2' LQA/2 [KQEM2 0]}';
 QEM3={'qu' 'QEM3' LQA/2 [KQEM3 0]}';
@@ -11428,10 +11435,10 @@ EDSYS=[DBMARK36,WS31,D40CM,DE3MA,PC09,BTM09,DE3MB,XCE31,DQEA,QE31_FULL,DQEBX,DCX
 %       for E= 8.0 GeV and KHXU= 2.0 (IntgHX= 30.0 kG)
 % note: the below K-values are for both SC beam and Cu beam
 % source: UNDH_KQ4_USDS.xsif (Eu=8.0, KHXU=2.0)
-KQUM1 =   0.270162424055 ;% 0.270162423988
-KQUM2 =  -0.268570675671 ;%-0.268570675694
-KQUM3 =   0.279944439307 ;% 0.279944439375
-KQUM4 =  -0.248916368902 ;%-0.248916368825
+KQUM1 =   0.270162423691 ;% 0.270162424055
+KQUM2 =  -0.268570675576 ;%-0.268570675671
+KQUM3 =   0.279944439499 ;% 0.279944439307
+KQUM4 =  -0.248916368738 ;%-0.248916368902
 QUM1={'qu' 'QUM1' LQA/2 [KQUM1 0]}';
 QUM2={'qu' 'QUM2' LQA/2 [KQUM2 0]}';
 QUM3={'qu' 'QUM3' LQA/2 [KQUM3 0]}';
@@ -11536,10 +11543,13 @@ QDMP1_FULL=[QDMP1,QDMP1];
 QDMP2_FULL=[QDMP2,QDMP2];
 DUMPLINE=[BEGDMPH_2,RODMP1H,BYDSH_FULL,DS1,BYD1_FULL,DS,BYD2_FULL,DS,BYD3_FULL,DD1A,PCPM1L,BTM1L,DD1B,MIMDUMP,DD1C,MIMBCS4,DD1D,YCDD,DD1E,PCPM2L,BTM2L,DD1F,QDMP1_FULL,DD12A,BPMQD,DD12B,MQDMP,DD12C,QDMP2_FULL,DD2A,XCDD,DD2B,DD2C,DD3A,BPMDD,DD3B,OTRDMP,DWSDUMPA1,PCEBD,DWSDUMPA2,RFBDD,DWSDUMPB,WSDUMP,DWSDUMPC,RODMP2H,DUMPFACE,DDUMP,DMPEND,BTMDUMP,DBMARK38,ENDDMPH_2];
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc undulator and undulator extension
 % ==============================================================================
 % Modification History
+% ------------------------------------------------------------------------------
+% 09-DEC-2026, M. Woodley
+%  * add final long-period undulator and phase shifter in SXR cell 17
 % ------------------------------------------------------------------------------
 % 11-NOV-2026, M. Woodley
 %  * add long-period undulator and phase shifter in SXR cell 18
@@ -11914,7 +11924,7 @@ GQFSX =   INTGSX/LQU/10*1.0           ;%T/m
 GQDSX =  -INTGSX/LQU/10*1.0           ;%T/m
 KQFSX =   1.E-9*GQFSX*CLIGHT/GAMU/MC2 ;%m^-2
 KQDSX =   1.E-9*GQDSX*CLIGHT/GAMU/MC2 ;%m^-2
-KQSX47 =  -1.509580870972              ;%-1.843482712046 Yuri (E=8.0, K=5.48)
+KQSX47 =  -1.515252836754              ;%-1.843482712046 Yuri (E=8.0, K=5.48)
 QSXH16={'qu' 'QSXH16' LQU/2 [KQFSX 0]}';
 QSXH17={'qu' 'QSXH17' LQU/2 [KQDSX 0]}';
 QSXH18={'qu' 'QSXH18' LQU/2 [KQFSX 0]}';
@@ -12021,6 +12031,7 @@ RFBSX51={'mo' 'RFBSX51' LRFBUB []}';
 % ------------------------------------------------------------------------------
 % SXR undulator X-steering coils in undulator segments
 % ------------------------------------------------------------------------------
+XCSU17={'mo' 'XCSU17' 0 []}';
 XCSU18={'mo' 'XCSU18' 0 []}';
 XCSU19={'mo' 'XCSU19' 0 []}';
 XCSU20={'mo' 'XCSU20' 0 []}';
@@ -12054,6 +12065,7 @@ XCSU47={'mo' 'XCSU47' 0 []}';
 % ------------------------------------------------------------------------------
 % SXR undulator Y-steering coils in undulator segments
 % ------------------------------------------------------------------------------
+YCSU17={'mo' 'YCSU17' 0 []}';
 YCSU18={'mo' 'YCSU18' 0 []}';
 YCSU19={'mo' 'YCSU19' 0 []}';
 YCSU20={'mo' 'YCSU20' 0 []}';
@@ -12157,6 +12169,7 @@ YCSX47={'mo' 'YCSX47' 0 []}';
 % ------------------------------------------------------------------------------
 % SXR undulator Beam Loss Monitors (placeholders)
 % ------------------------------------------------------------------------------
+MBLMS17={'mo' 'MBLMS17' 0 []}';
 MBLMS19={'mo' 'MBLMS19' 0 []}';
 MBLMS21={'mo' 'MBLMS21' 0 []}';
 MBLMS23={'mo' 'MBLMS23' 0 []}';
@@ -12175,14 +12188,13 @@ MBLMS47={'mo' 'MBLMS47' 0 []}';
 % ------------------------------------------------------------------------------
 % SXR undulator inline valves (VAT Series 48?)
 % ------------------------------------------------------------------------------
-% post-SDT 2025
+% as of December 9, 2026
 VVSXU21={'mo' 'VVSXU21' 0 []}';
 VVSXU28={'mo' 'VVSXU28' 0 []}';
 VVSXU34={'mo' 'VVSXU34' 0 []}';
 VVSXU35={'mo' 'VVSXU35' 0 []}';
 VVSXU38={'mo' 'VVSXU38' 0 []}';
 VVSXU44={'mo' 'VVSXU44' 0 []}';
-DVVSXU={'dr' '' 0 []}';
 % ------------------------------------------------------------------------------
 % markers
 % ------------------------------------------------------------------------------
@@ -12223,6 +12235,7 @@ MUQS45={'mo' 'MUQS45' 0 []}';
 MUQS46={'mo' 'MUQS46' 0 []}';
 MUQS47={'mo' 'MUQS47' 0 []}';
 % SXR phase shifter centers
+MPHS17={'mo' 'MPHS17' 0 []}';
 MPHS18={'mo' 'MPHS18' 0 []}';
 MPHS19={'mo' 'MPHS19' 0 []}';
 MPHS20={'mo' 'MPHS20' 0 []}';
@@ -12407,6 +12420,7 @@ SCHICANE=[SXRSSBEG,DMONOS,BCXSS1_FULL,D1SA,GSXS1,D1SB,MSXS1,D1SC,BCXSS2_FULL,DCH
 % ------------------------------------------------------------------------------
 % complete SXR undulator segments
 % ------------------------------------------------------------------------------
+UMASXH17=UMASXH;UMASXH17{2}='UMASXH17';
 UMASXH18=UMASXH;UMASXH18{2}='UMASXH18';
 UMASXH19=UMASXH;UMASXH19{2}='UMASXH19';
 UMASXH20=UMASXH;UMASXH20{2}='UMASXH20';
@@ -12437,7 +12451,7 @@ UMASXH44=UMASXH;UMASXH44{2}='UMASXH44';
 UMASXH45=UMASXH;UMASXH45{2}='UMASXH45';
 UMASXH46=UMASXH;UMASXH46{2}='UMASXH46';
 UMASXH47=UMASXH;UMASXH47{2}='UMASXH47';
-% ------17
+USEGSX17_FULL=[UMASXH17,XCSU17,YCSU17,UMASXH17];
 USEGSX18_FULL=[UMASXH18,XCSU18,YCSU18,UMASXH18];
 USEGSX19_FULL=[UMASXH19,XCSU19,YCSU19,UMASXH19];
 USEGSX20_FULL=[UMASXH20,XCSU20,YCSU20,UMASXH20];
@@ -12468,11 +12482,10 @@ USEGSX44_FULL=[UMASXH44,XCSU44,YCSU44,UMASXH44];
 USEGSX45_FULL=[UMASXH45,XCSU45,YCSU45,UMASXH45];
 USEGSX46_FULL=[UMASXH46,XCSU46,YCSU46,UMASXH46];
 USEGSX47_FULL=[UMASXH47,XCSU47,YCSU47,UMASXH47];
-DUSEGS17H={'dr' '' LDUSEGS/2 []}';
 DUSEGS48H={'dr' '' LDUSEGS/2 []}';
 DUSEGS49H={'dr' '' LDUSEGS/2 []}';
 %DUSEGS50h : DRIF, L=LDUSEGS/2
-DUSEGS17=[DUSEGS17H,DUSEGS17H];
+USEGSX17=[DTSXU,USEGSX17_FULL,DTSXU];
 USEGSX18=[DTSXU,USEGSX18_FULL,DTSXU];
 USEGSX19=[DTSXU,USEGSX19_FULL,DTSXU];
 USEGSX20=[DTSXU,USEGSX20_FULL,DTSXU];
@@ -12509,7 +12522,7 @@ DUSEGS49=[DUSEGS49H,DUSEGS49H];
 % ------------------------------------------------------------------------------
 % complete SXR undulator phase shifters
 % ------------------------------------------------------------------------------
-DPSSX17H={'dr' '' LPSSXH []}';
+PSSXH17=PSSXH;PSSXH17{2}='PSSXH17';
 PSSXH18=PSSXH;PSSXH18{2}='PSSXH18';
 PSSXH19=PSSXH;PSSXH19{2}='PSSXH19';
 PSSXH20=PSSXH;PSSXH20{2}='PSSXH20';
@@ -12543,6 +12556,7 @@ DPSSX47H={'dr' '' LPSSXH []}';
 DPSSX48H={'dr' '' LPSSXH []}';
 DPSSX49H={'dr' '' LPSSXH []}';
 DPSSX50H={'dr' '' LPSSXH []}';
+PSSXH17_FULL=[PSSXH17,MPHS17,PSSXH17];
 PSSXH18_FULL=[PSSXH18,MPHS18,PSSXH18];
 PSSXH19_FULL=[PSSXH19,MPHS19,PSSXH19];
 PSSXH20_FULL=[PSSXH20,MPHS20,PSSXH20];
@@ -12648,13 +12662,12 @@ DUE1AB2={'dr' '' DUE1AB{3}-DUE1AB1{3} []}';
 % ------------------------------------------------------------------------------
 % SXR cell interspace definitions
 % ------------------------------------------------------------------------------
-DPSSX17=[DPSSX17H,DPSSX17H];
 DPSSX35=[DPSSX35H,DPSSX35H];
 DPSSX47=[DPSSX47H,DPSSX47H];
 DPSSX48=[DPSSX48H,DPSSX48H];
 DPSSX49=[DPSSX49H,DPSSX49H];
 DPSSX50=[DPSSX50H,DPSSX50H];
-SXBRK17=[DU3S,DPSSX17,DU4S,DU5S,QSXH17_FULL,DU6S,RFBSX17,DU7S];
+SXBRK17=[DU3S,PSSXH17_FULL,DU4S,DU5S,QSXH17_FULL,DU6S,RFBSX17,DU7S];
 SXBRK18=[DU3S,PSSXH18_FULL,DU4S,DU5S,QSXH18_FULL,DU6S,RFBSX18,DU7S];
 SXBRK19=[DU3S,PSSXH19_FULL,DU4S,DU5S,QSXH19_FULL,DU6S,RFBSX19,DU7S];
 SXBRK20=[DU3S,PSSXH20_FULL,DU4S,DU5S,QSXH20_FULL,DU6S,RFBSX20,DU7S];
@@ -12691,7 +12704,7 @@ SXBRK50=[DU3S,DPSSX50,DU4S,DU5S,DQSX50,DU6S,DRFBS50,DU7S];
 % ------------------------------------------------------------------------------
 % SXR cell definitions
 % ------------------------------------------------------------------------------
-SXCEL17=[SXR17BEG,DU1S,        DU2S,DUSEGS17,SXBRK17,SXR17END];%Q+RFBPM
+SXCEL17=[SXR17BEG,DU1S,MBLMS17,DU2S,USEGSX17,SXBRK17,SXR17END];%long
 SXCEL18=[SXR18BEG,DU1S,        DU2S,USEGSX18,SXBRK18,SXR18END];%long
 SXCEL19=[SXR19BEG,DU1S,MBLMS19,DU2S,USEGSX19,SXBRK19,SXR19END];%long
 SXCEL20=[SXR20BEG,DU1S,        DU2S,USEGSX20,SXBRK20,SXR20END];%long
@@ -12736,7 +12749,7 @@ SXR=[DU0SA,RFBSX15,DU0SB,QSXH16_FULL,DU6S,RFBSX16,DU7S,SXRSTART,SXRCL,RWWAKE5S,S
 TCX01B={'tc' 'TCX01B' 1.5/2 [XBANDF 0 0*TWOPI]}';%horiz. deflection
 % note: the below K-values are for SC beam; the settings for Cu beam are
 % in the "LCLS2cu_main.mad8" file
-KQUE1B =   0.321283101112 ;% 0.325725075565 Yuri (E=8.0, K=5.48)
+KQUE1B =   0.321368183744 ;% 0.325725075565 Yuri (E=8.0, K=5.48)
 KQUE2B =  -0.144356640751 ;%Yuri (E=8.0, K=5.48)
 QUE1B={'qu' 'QUE1B' LQR/2 [KQUE1B 0]}';
 QUE2B={'qu' 'QUE2B' LQR/2 [KQUE2B 0]}';
@@ -13806,7 +13819,7 @@ TCX01={'tc' 'TCX01' 1.0/2 [XBANDF 0 0*TWOPI]}';%horizontal deflection
 TCX02={'tc' 'TCX02' 1.0/2 [XBANDF 0 0*TWOPI]}';%horizontal deflection
 % note: the below K-values are for SC beam; the settings for Cu beam are
 % in the "LCLS2cu_main.mad8" file
-KQUE1 =   0.168949125104 ;% 0.169109252491 Yuri (E=8.0, K=2.0)
+KQUE1 =   0.168949125077 ;% 0.169109252491 Yuri (E=8.0, K=2.0)
 KQUE2 =  -0.137840816238 ;%Yuri (E=8.0, K=2.0)
 QUE1={'qu' 'QUE1' LQD/2 [KQUE1 0]}';
 QUE2={'qu' 'QUE2' LQD/2 [KQUE2 0]}';
@@ -13861,7 +13874,7 @@ QUE2_FULL=[QUE2,QUE2];
 UNDEXIT=[BEGDMPH_1,UEBEG,DUE1D,VV36,DUE1B,MIMUNDO,DUE1C,DUE2A,YCUE1,DUE2B,PH31,DUE2D,PH32,DUE2D,PH33,DUE2D,PH34,DUE2E,XCUE2,DUE2C,QUE1_FULL,DUE3A,BPMUE1,DUE3B,TRUE1,DUE3C,DBKXDMPH,DUE3C,PCTCX,DPCVV,VVTCX,DVVTCX,MTCX01,TCX01_FULL,DTCX12,MTCX,DTCX12,TCX02_FULL,DTCXSP,SPTCX,DUE4,QUE2_FULL,DUE5A,BPMUE2,DUE5B,BTMQUE,DUE5C,PCPM0,BTM0,DUE5F,DUE5D,MIMBCS3,DUE5E,MDLWALL,DDLWALL,UEEND,DLSTART,DSB0A,YCD3,DSB0B,XCD3,DSB0C,VV37,DSB0D,DSB0E,ENDDMPH_1];
 HXRUND=[HXR,UNDEXIT];
 % ==============================================================================
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc safety dump lines
 % ==============================================================================
 % Modification History
@@ -14087,7 +14100,7 @@ BXPM1B_FULL=[BXPM1B1,BXPM1B2];
 SFTDUMPB1=[BEGSFTS_1,DYDS,DS1S,DYD1,DSSA,DYD2,DSSB,DYD3,DSCSB,PCPM1B,BTM1B,DPCBTM1B,DXDCUB1,RTDSK0_VGC_1,DXDCUB2,TP_SXTES0,DXDCUB3,RTDSK0_VRM_1,RTDSK0_GCC_1,RTDSK0_GPI_1,DXDCUB4,XDCBA,XDCBB,XDCBC1,RTDSK0,XDCBC2,RTDSK0_YAGXRAYB,XDCBD,DXDCDB1,PC1K0_XTES,DXDCDB2,EM1K0_GMD_VGC_1,DXDCDB3,EM1K0_GMD,DXDCDB4,IM1K0_XTES_VRM_1,IM1K0_XTES_GCC_1,IM1K0_XTES_GPI_1,DXDCDB5,IM1K0_XTES,DXDCDB6,PCPM2B,BTM2B,DPM1B,ENDSFTS_1];
 SFTDUMPB2=[BEGSFTS_2,BXPM1B_FULL,DPM2B,MSL1S,DPM3BA,MVV3S,DPM3BB,SFTDMPB,DSFTDMPB,BTMSFTB,ENDSFTS_2];
 SFTDUMPB=[SFTDUMPB1,SFTDUMPB2];
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % SXR XTES
 % ==============================================================================
 % Modification History
@@ -14363,10 +14376,14 @@ SXTES3=[BEGSXTES_3,DSXTES37,MR1K3_TXI,DSXTES38,MR2K3_TXI,MR2K3_TXI_GBC_1,DSXTES3
 % TMO line
 SXTES4=[BEGSXTES_4,DSXTES59,BT2K0_PLEG_TMO,DSXTES60,TV3K0_VGC_1,DSXTES61,TV3K0_PGT_1,DSXTES62,TV3K0_VRM_1,TV3K0_GCC_1,TV3K0_GPI_1,TV3K0_PIP_1,DSXTES63,MR1K4_VGC_1,DSXTES64,MR1K4_SOMS,MR1K4_SOMS_GBC_1,DSXTES65,PC1K4_SSA,DSXTES66,BT1K4_L2SI,DSXTES67,TV1K4_VGC_1,DSXTES68,TV1K4_VFS_1,DSXTES69,TV1K4_VRM_1,TV1K4_GCC_1,TV1K4_GPI_1,DSXTES70,ND2S,DSXTES71,AT1K4_SOLID,DSXTES72,TV1K4_VGC_2,DSXTES73,PC2K4_XTES,DSXTES74,BT2K4_XTES,DSXTES75,BS1K4_XTES,DSXTES76,IM1K4_XTES,DSXTES77,ST1K4_TEST,DSXTES78,SP1K4,DSXTES79,LUSI,DSXTES80,PC3K4_XTES,DSXTES81,ST2K4_BCS,DSXTES82,ST3K4_PPS,ST3K4_PPS_GBC_1,DSXTES83,ST3K4_PPS_VGC_1,DSXTES84,AL1K4_L2SI,DSXTES85,SL1K4_SCATTER,DSXTES86,IM2K4_PPM,DSXTES87,IM2K4_XTES_VRM_1,PC4K4_XTES_GCC_1,PC4K4_XTES_GPI_1,PC4K4_XTES_PIP_1,DSXTES88,PC4K4_XTES,DSXTES89,BT3K4_XTES,DSXTES90,BS2K4_XTES,DSXTES91,TP_WALL2E,DSXTES92,TP_WALL2W,ENDSXTES_4];
 % ------------------------------------------------------------------------------
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % LCLS2sc DASEL
 % ==============================================================================
 % Modification History
+% ------------------------------------------------------------------------------
+% 22-NOV-2026, M. Woodley
+%  * modify PCBLRDAS per drawings PF-375-150-74 and SA-375-150-75;
+%    adjust location per L. Borzenets; move to SPD3 beamline (see BSYsc.xsif)
 % ------------------------------------------------------------------------------
 % 19-APR-2024, M. Woodley
 %  * change RCDAS11 to XCDAS11; move 0.118 m d/s; remove R0DAS11P and R0DAS11M
@@ -14565,12 +14582,12 @@ QDAS18A={'qu' 'QDAS18A' LQM/2 [KQDAS18 0]}';
 QDAS18B={'qu' 'QDAS18B' LQM/2 [KQDAS18 0]}';
 QDAS19={'qu' 'QDAS19' LQM/2 [KQDAS19 0]}';
 % drifts
-LPCBLRDAS =  0.0 ;%thickness of PCBLRDAS -- to be determined 
 ZDDASBK =  0.3         ;%Z-space between consecutive kickers
 ZDDASBLX =  18.75+3.685 ;%Z-space between the last kicker and the septum
 ZDDASBLXA =  5.145       ;%set for y=5mm at BPM
 ZDDASBLXB =  ZDDASBLX-ZDDASBLXA;
-ZDDASBLXB2 =  0.0         ;%distance from PCBLRDAS to BLRDAS to be determined 
+LPCBLRDAS =  1.0*IN2M ;%thickness of PCBLRDAS (1")
+ZDDASBLXB2 =  0.66472-(LPCBLRDAS+ZBLRDAS)/2;
 ZDDASBLXB1 =  ZDDASBLXB-ZDDASBLXB2-LPCBLRDAS;
 LDDASBK1 =  ZDDASBK   /cos(ABKRDAS1);
 LDDASBK2 =  ZDDASBK   /cos(ABKRDAS12);
@@ -14579,8 +14596,6 @@ LDDASBK4 =  ZDDASBK   /cos(ABKRDAS14);
 LDDASBK5 =  ZDDASBK   /cos(ABKRDAS15);
 LDDASBLXA =  ZDDASBLXA /cos(ABKRDAS);
 LDDASBLXB =  ZDDASBLXB /cos(ABKRDAS);
-LDDASBLXB1 =  ZDDASBLXB1/cos(ABKRDAS);
-LDDASBLXB2 =  ZDDASBLXB2/cos(ABKRDAS);
 DDASBK1={'dr' '' LDDASBK1 []}';
 DDASBK2={'dr' '' LDDASBK2 []}';
 DDASBK3H={'dr' '' LDDASBK3/2 []}';
@@ -14588,8 +14603,8 @@ DDASBK4={'dr' '' LDDASBK4 []}';
 DDASBK5={'dr' '' LDDASBK5 []}';
 DDASBLXA={'dr' '' LDDASBLXA []}';
 DDASBLXB={'dr' '' LDDASBLXB []}';
-DDASBLXB1={'dr' '' LDDASBLXB1 []}';
-DDASBLXB2={'dr' '' LDDASBLXB2 []}';
+DDASBLXB1={'dr' '' ZDDASBLXB1 []}';
+DDASBLXB2={'dr' '' ZDDASBLXB2 []}';
 LDUMPDAS =  0.2032 ;%dump length = 8" = slug length of PEP2 inj. stoppper
 LDDASQQ =  0.1357;
 LDDAS1 =  23.2085-0.761426-0.000133;
@@ -14716,22 +14731,16 @@ WSDAS14_BHM={'mo' 'WSDAS14_BHM' 0 []}';%Beam Halo Monitor
 % BSY wooden door
 WOODDOOR_SPA={'mo' 'WOODDOOR_SPA' 0 []}';
 % collimator in front of BLRDAS septum
-% * this collimator should be attached to or be very close to the entrance
-%   of the septum aperture with the non-zero field
-% * the collimator length (thickness) is to be determined 
-% * it protects against large amplitude errant electrons which may enter
-%   the septum field aperture through turned off SXR and S30XL kickers
-% * the collimator may look like a shielding plate or a jaw covering
-%   the very bottom of the field aperture
-% * only the bottom jaw is needed
-% * it should not interfere with the no-field aperture
-% * the collimator X,Y sizes are relative to the beam center in the septum
-%   field aperture
+% * this collimator is attached to the front face of the septum
+% * the collimator is a shielding plate; thickness is 1"
+% * it protects against large amplitude errant electrons which may strike
+%   the septum's lower core through turned off SXR and/or S30XL kickers
+% * it has a 14 mm ID hole for the field-free aperture
 % * the vertical size is determined by maximum Y-coordinate of errant electrons
 %   at the septum entrance (=9.487mm measured from unkicked trajectory)
 % * horizontal size is sufficient for the expected range of the
 %   electron horizontal angles; a larger horizontal size is ok
-PCBLRDAS={'dr' 'PCBLRDAS' LPCBLRDAS/cos(ABKRDAS) []}';
+PCBLRDAS={'dr' 'PCBLRDAS' LPCBLRDAS []}';
 % stage-A dump (reused PEP2 inj. stopper with 8" slug length per Alev)
 DUMPDAS={'mo' 'DUMPDAS' LDUMPDAS/2 []}';%half-dump
 %DUMPDAS : MONI, TYPE="400W-dump", L=LDUMPDAS/2 half-dump
@@ -14763,7 +14772,7 @@ QDAS19_FULL=[QDAS19,QDAS19];
 WSDAS14_FULL=[WSDAS14,WSDAS14_BHM];
 DUMPDAS_FULL=[DUMPDAS,DUMPDAS];
 % stage-A and stage-B with dump in sector-30
-SPA=[BEGSPA,BKRDAS1_FULL,DDASBK1 ,BKRDAS2_FULL,DDASBK2 ,BKRDAS3_FULL,DDASBK3H,DDASBK3H,BKRDAS4_FULL,DDASBK4 ,BKRDAS5_FULL,DDASBK5 ,BKRDAS6_FULL,DDASBLXA,BPMDAS  ,DDASBLXB1,PCBLRDAS,DDASBLXB2,BLRDAS_FULL ,RODAS1  ,DDAS1   ,XCDAS1  ,DDAS2A  ,YCDAS1  ,DDAS2B  ,BPMDAS1 ,DDAS3   ,QDAS1B_FULL,DDASQQ  ,QDAS1A_FULL,DDAS4   ,QDAS2A_FULL,DDASQQ  ,QDAS2B_FULL,DDAS5A  ,IMBCSA1  ,DDAS5B  ,IMBCSA2 ,DDAS5C  ,BRDAS1_FULL,RODAS2  ,DDAS11A ,XCDAS11 ,DDAS11B,YCDAS11 ,DDAS11C,QDAS11_FULL,DDAS12A ,PRDAS12 ,DDAS12B ,DUMPDAS_FULL    ,DDAS12C ,QDAS12_FULL ,DDAS13  ,QDAS13_FULL ,DDAS14AA,PRDAS14,DDAS14AC1,WSDAS14_FULL,DDAS14AC2,WOODDOOR_SPA,ENDSPA];
+SPA=[BEGSPA,BKRDAS1_FULL,DDASBK1 ,BKRDAS2_FULL,DDASBK2 ,BKRDAS3_FULL,DDASBK3H,DDASBK3H,BKRDAS4_FULL,DDASBK4 ,BKRDAS5_FULL,DDASBK5 ,BKRDAS6_FULL,DDASBLXA,BPMDAS  ,DDASBLXB,BLRDAS_FULL ,RODAS1  ,DDAS1   ,XCDAS1  ,DDAS2A  ,YCDAS1  ,DDAS2B  ,BPMDAS1 ,DDAS3   ,QDAS1B_FULL,DDASQQ  ,QDAS1A_FULL,DDAS4   ,QDAS2A_FULL,DDASQQ  ,QDAS2B_FULL,DDAS5A  ,IMBCSA1  ,DDAS5B  ,IMBCSA2 ,DDAS5C  ,BRDAS1_FULL,RODAS2  ,DDAS11A ,XCDAS11 ,DDAS11B,YCDAS11 ,DDAS11C,QDAS11_FULL,DDAS12A ,PRDAS12 ,DDAS12B ,DUMPDAS_FULL    ,DDAS12C ,QDAS12_FULL ,DDAS13  ,QDAS13_FULL ,DDAS14AA,PRDAS14,DDAS14AC1,WSDAS14_FULL,DDAS14AC2,WOODDOOR_SPA,ENDSPA];
 SLTA=[BEGSLTA  ,DDAS14AB,XCDAS14,DDAS14B,QDAS14_FULL ,DDAS15 ,QDAS15_FULL ,DDAS16 ,QDAS16_FULL ,DDAS17A,PRDAS17 ,DDAS17B,YCDAS17,DDAS17C,QDAS17_FULL ,DDAS18 ,QDAS18A_FULL,DDASQQ ,QDAS18B_FULL,DDAS19 ,QDAS19_FULL ,DDAS20A,BPMDAS19,DDAS20B,RODAS3,BRDAS2_FULL ,DDAS21A,YCDAS19,DDAS21B,XCDAS19,DDAS21C,PRBRAM1,DDAS22,TGTBRAM1,DDAS23,ENDSLTA];
 % ------------------------------------------------------------------------------
 LCLS2SCI=[BEAM0,DCM4B,QCM01_FULL,DCM5,CM01END,DCMCM1,HOMCM01,DCAP0DA,ASTRA,DCAP0DB,FC1,DMSC0DA,BLF1,DMSC0DB,VGL0BD,DMSC0DC,VPL0BD,DMSC0DD,MSC0D,VVL0BD,ENDL0B];
@@ -14771,9 +14780,12 @@ LCLS2SCC=[HTR,COL0,L1,BC1,COL1,L2,BC2,EMIT2,L3,BR3B,L4,EXT,DLBM];
 LCLS2SCI2=[BEAM0LEI,DCM4B,QCM00_FULL,DCM5,CM00END,DCMCM1,HOMCM00,DCAP0D2,FCLEI,DMSC0DA,BLFLEI,DMSC0DB,VGLEID,DMSC0DC,VPLEID,DMSC0DD,VVLEID,MSCLEI,ENDL0LEI];
 LCLS2SCC2=[LEI,HTR_2,COL0,L1,BC1,COL1,L2,BC2,EMIT2,L3,BR3B,L4,EXT,DLBM];
 % new BSY area definitions
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % ==============================================================================
 % Modification History
+% ------------------------------------------------------------------------------
+% 09-DEC-2026, M. Woodley
+%  * PCBLRDAS is in SPD3 line (protects field-free channel of BLRDAS)
 % ------------------------------------------------------------------------------
 % 19-APR-2024, M. Woodley
 %  * remove decommissioned LINEs: BSYA, BSYLCLS2scA, and LCLS2scA
@@ -14856,7 +14868,7 @@ DBKRDAS6A={'dr' '' BKRDAS6A{3} []}';
 DBKRDAS6B={'dr' '' BKRDAS6B{3} []}';
 DBLRDASA={'dr' '' BLRDASA{3} []}';
 DBLRDASB={'dr' '' BLRDASB{3} []}';
-SPD3=[BEGSPD_3,DBKRDAS1A,DBKRDAS1B,DDASBK1,DBKRDAS2A,DBKRDAS2B,DDASBK2,DBKRDAS3A,DBKRDAS3B,DDASBK3H,DDASBK3H,DBKRDAS4A,DBKRDAS4B,DDASBK4,DBKRDAS5A,DBKRDAS5B,DDASBK5,DBKRDAS6A,DBKRDAS6B,DDASBLXA,BPMDAS,DDASBLXB,DBLRDASA,DBLRDASB,SPRDDC,ENDSPD_3];
+SPD3=[BEGSPD_3,DBKRDAS1A,DBKRDAS1B,DDASBK1,DBKRDAS2A,DBKRDAS2B,DDASBK2,DBKRDAS3A,DBKRDAS3B,DDASBK3H,DDASBK3H,DBKRDAS4A,DBKRDAS4B,DDASBK4,DBKRDAS5A,DBKRDAS5B,DDASBK5,DBKRDAS6A,DBKRDAS6B,DDASBLXA,BPMDAS,DDASBLXB1,PCBLRDAS,DDASBLXB2,DBLRDASA,DBLRDASB,SPRDDC,ENDSPD_3];
 SLTD=[BEGSLTD,SPRDDD,ENDSLTD];
 % ------------------------------------------------------------------------------			
 SPS=[BEGSPS,SPRDKSB,SPRDSB,FODOLB,ENDSPS];
@@ -14894,7 +14906,7 @@ LCLS2SCSTXI=[FODOLA,BSYLCLS2SCSTXI];
 LCLS2SCSTMO=[FODOLA,BSYLCLS2SCSTMO];
 % ------------------------------------------------------------------------------
 % FDN definitions
-% *** OPTICS=AD_ACCEL-11NOV2026s ***
+% *** OPTICS=AD_ACCEL-09DEC2026s ***
 % SC_SXR    : BEGGUNB   /ENDDMPS_2
 % SC_SFTS   : BEGSFTS_1 /ENDSFTS_2
 % SC_S2_X   : BEGSXTES_1/ENDSXTES_2
