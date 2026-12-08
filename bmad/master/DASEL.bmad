@@ -1,10 +1,14 @@
 
-! *** OPTICS=AD_ACCEL-11NOV2026s ***
+! *** OPTICS=AD_ACCEL-09DEC2026s ***
 
 ! LCLS2sc DASEL
 
 ! ==============================================================================
 ! Modification History
+! ------------------------------------------------------------------------------
+! 22-NOV-2026, M. Woodley
+!  * modify PCBLRDAS per drawings PF-375-150-74 and SA-375-150-75;
+!    adjust location per L. Borzenets; move to SPD3 beamline (see BSYsc.xsif)
 ! ------------------------------------------------------------------------------
 ! 19-APR-2024, M. Woodley
 !  * change RCDAS11 to XCDAS11; move 0.118 m d/s; remove R0DAS11P and R0DAS11M
@@ -259,13 +263,14 @@ qdas19: quadrupole, type = "2Q4W", l = lqm/2, k1 = kqdas19, aperture = rqm
 
 ! drifts
 
-lpcblrdas = 0.0 !thickness of PCBLRDAS -- to be determined !!!!!
-
 zddasbk = 0.3         !Z-space between consecutive kickers
 zddasblx = 18.75+3.685 !Z-space between the last kicker and the septum
 zddasblxa = 5.145       !set for y=5mm at BPM
 zddasblxb = zddasblx-zddasblxa
-zddasblxb2 = 0.0         !distance from PCBLRDAS to BLRDAS to be determined !!!!!
+
+lpcblrdas = 1.0*in2m !thickness of PCBLRDAS (1")
+
+zddasblxb2 = 0.66472-(lpcblrdas+zblrdas)/2
 zddasblxb1 = zddasblxb-zddasblxb2-lpcblrdas
 
 lddasbk1 = zddasbk   /cos(abkrdas1)
@@ -275,8 +280,6 @@ lddasbk4 = zddasbk   /cos(abkrdas14)
 lddasbk5 = zddasbk   /cos(abkrdas15)
 lddasblxa = zddasblxa /cos(abkrdas)
 lddasblxb = zddasblxb /cos(abkrdas)
-lddasblxb1 = zddasblxb1/cos(abkrdas)
-lddasblxb2 = zddasblxb2/cos(abkrdas)
 
 ddasbk1: drift, l = lddasbk1
 ddasbk2: drift, l = lddasbk2
@@ -285,8 +288,9 @@ ddasbk4: drift, l = lddasbk4
 ddasbk5: drift, l = lddasbk5
 ddasblxa: drift, l = lddasblxa
 ddasblxb: drift, l = lddasblxb
-ddasblxb1: drift, l = lddasblxb1
-ddasblxb2: drift, l = lddasblxb2
+
+ddasblxb1: drift, l = zddasblxb1
+ddasblxb2: drift, l = zddasblxb2
 
 ldumpdas = 0.2032 !dump length = 8" = slug length of PEP2 inj. stoppper
 
@@ -435,23 +439,17 @@ wsdas14_bhm: instrument, type = "pixel grid" !Beam Halo Monitor
 wooddoor_spa: marker
 
 ! collimator in front of BLRDAS septum
-! * this collimator should be attached to or be very close to the entrance
-!   of the septum aperture with the non-zero field
-! * the collimator length (thickness) is to be determined !!!!!
-! * it protects against large amplitude errant electrons which may enter
-!   the septum field aperture through turned off SXR and S30XL kickers
-! * the collimator may look like a shielding plate or a jaw covering
-!   the very bottom of the field aperture
-! * only the bottom jaw is needed
-! * it should not interfere with the no-field aperture
-! * the collimator X,Y sizes are relative to the beam center in the septum
-!   field aperture
+! * this collimator is attached to the front face of the septum
+! * the collimator is a shielding plate; thickness is 1"
+! * it protects against large amplitude errant electrons which may strike
+!   the septum's lower core through turned off SXR and/or S30XL kickers
+! * it has a 14 mm ID hole for the field-free aperture
 ! * the vertical size is determined by maximum Y-coordinate of errant electrons
 !   at the septum entrance (=9.487mm measured from unkicked trajectory)
 ! * horizontal size is sufficient for the expected range of the
 !   electron horizontal angles; a larger horizontal size is ok
 
-pcblrdas: rcollimator, type = "VCOLL", l = lpcblrdas/cos(abkrdas), y_limit = 5.5e-3, x_limit = 10.e-3
+pcblrdas: ecollimator, type = "PC", l = lpcblrdas, x_limit = 0.014/2, y_limit = 0.014/2
 
 ! stage-A dump (reused PEP2 inj. stopper with 8" slug length per Alev)
 
@@ -629,11 +627,11 @@ dumpdas_svy: null_ele, superimpose, ref=dumpdas
 ! stage-A and stage-B with dump in sector-30
 
   SPA : LINE=(BEGSPA,BKRDAS1_full,DDASBK1 ,BKRDAS2_full,DDASBK2 ,BKRDAS3_full,DDASBK3h,DDASBK3h,BKRDAS4_full,DDASBK4 ,
-         BKRDAS5_full,DDASBK5 ,BKRDAS6_full,DDASBLXa,BPMDAS  ,DDASBLXb1,PCBLRDAS,DDASBLXb2,BLRDAS_full ,RODAS1  ,DDAS1   ,
-         XCDAS1  ,DDAS2a  ,YCDAS1  ,DDAS2b  ,BPMDAS1 ,DDAS3   ,QDAS1b_full,DDASQQ  ,QDAS1a_full,DDAS4   ,QDAS2a_full,DDASQQ  ,
-         QDAS2b_full,DDAS5a  ,IMBCSa1  ,DDAS5b  ,IMBCSa2 ,DDAS5c  ,BRDAS1_full,RODAS2  ,DDAS11a ,XCDAS11 ,DDAS11b,YCDAS11 ,
-         DDAS11c,QDAS11_full,DDAS12a ,PRDAS12 ,DDAS12b ,DUMPDAS_full    ,DDAS12c ,QDAS12_full ,DDAS13  ,QDAS13_full ,DDAS14aa,
-         PRDAS14,DDAS14ac1,WSDAS14_full,DDAS14ac2,WOODDOOR_SPA,ENDSPA)
+         BKRDAS5_full,DDASBK5 ,BKRDAS6_full,DDASBLXa,BPMDAS  ,DDASBLXb,BLRDAS_full ,RODAS1  ,DDAS1   ,XCDAS1  ,DDAS2a  ,YCDAS1  ,
+         DDAS2b  ,BPMDAS1 ,DDAS3   ,QDAS1b_full,DDASQQ  ,QDAS1a_full,DDAS4   ,QDAS2a_full,DDASQQ  ,QDAS2b_full,DDAS5a  ,
+         IMBCSa1  ,DDAS5b  ,IMBCSa2 ,DDAS5c  ,BRDAS1_full,RODAS2  ,DDAS11a ,XCDAS11 ,DDAS11b,YCDAS11 ,DDAS11c,QDAS11_full,
+         DDAS12a ,PRDAS12 ,DDAS12b ,DUMPDAS_full    ,DDAS12c ,QDAS12_full ,DDAS13  ,QDAS13_full ,DDAS14aa,PRDAS14,DDAS14ac1,
+         WSDAS14_full,DDAS14ac2,WOODDOOR_SPA,ENDSPA)
 
   SLTA : LINE=(BEGSLTA  ,DDAS14ab,XCDAS14,DDAS14b,QDAS14_full ,DDAS15 ,QDAS15_full ,DDAS16 ,QDAS16_full ,DDAS17a,
          PRDAS17 ,DDAS17b,YCDAS17,DDAS17c,QDAS17_full ,DDAS18 ,QDAS18a_full,DDASQQ ,QDAS18b_full,DDAS19 ,QDAS19_full ,DDAS20a,
