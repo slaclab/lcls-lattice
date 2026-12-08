@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import re
 import sys
+import getpass
 
 SQL1="""
      select unique element, epics_device_name, linacz_m from V_lcls_elements_report_public 
@@ -31,7 +32,8 @@ def get_db_pwd():
 conn = oracledb.connect(
     user = "LCLS_INFRASTRUCTURE",
     dsn = "slacprod:1521/slacprod",
-    password = get_db_pwd(),
+    #password = get_db_pwd(),
+    password = getpass.getpass("Database password: ")
 )
 
 # test database connectivity

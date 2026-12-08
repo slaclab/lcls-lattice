@@ -73,11 +73,11 @@ all: AD_ACCEL-$(OPTICS).txt BSY-AD_ACCEL-$(OPTICS).txt AD_ACCEL-extra-$(OPTICS).
 lines: $(LINES_ALLS) $(LINES_DATS)
 
 # surveyDataTao.py
-value_data.json $(SURVEY_TAPES) $(LINES_PRECURSORS) &: unified_keys.dat $(SCRIPT_DIR)/surveyDataTao.py
+value_data.json $(SURVEY_TAPES) $(PRINT_FILES) $(LINES_PRECURSORS) &: unified_keys.dat $(SCRIPT_DIR)/surveyDataTao.py
 	$(PYTHON) $(SCRIPT_DIR)/surveyDataTao.py
 
 # twissDataTao.py
-$(TWISS_DATS) $(PRINT_FILES) &: unified_keys.dat $(SCRIPT_DIR)/twissDataTao_par.py
+$(TWISS_DATS) &: unified_keys.dat $(SCRIPT_DIR)/twissDataTao_par.py
 	$(PYTHON) $(SCRIPT_DIR)/twissDataTao_par.py
 
 # elementdevices_bmad.py
