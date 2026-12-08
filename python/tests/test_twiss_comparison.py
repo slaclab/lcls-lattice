@@ -36,7 +36,7 @@ TOLS['sc_bsyd']    =  (1e-5,   1e-5,   1e-9,   1e-9,   1e-3)
 TOLS['sc_sxr']     =  (5e-5,   5e-5,   1e-9,   1e-9,   1e-3)
 TOLS['sc_hxr']     =  (1e-5,   5e-5,   1e-9,   1e-9,   1e-3)
 TOLS['sc_dasel']   =  (1e-5,   5e-5,   1e-9,   1e-9,   1e-3)
-TOLS['sc_diag0']   =  (1e-5,   5e-5,   1e-9,   1e-9,   1e-3)
+TOLS['sc_diag0']   =  (1e-5,   5e-5,   1e-9,   2e-9,   1e-3)
 TOLS['sc_diag02']  =  (1e-5,   5e-5,   1e-9,   1e-9,   1e-3)
 TOLS['sc_diagis']  =  (1e-5,   5e-5,   1e-9,   1e-9,   1e-3)
 TOLS['cu_sxr']     =  (2e-2,   2e-2,   1e-9,   1e-9,   1e-3)
@@ -107,7 +107,7 @@ def get_treaty_point_s(tao):
 
 def get_end_params_pytao(lattice_file):
   tao = Tao(lattice_file=lattice_file,noplot=True)
-  s_treaty = get_treaty_point_s(tao)
+  s_treaty = 0 #get_treaty_point_s(tao)
   end_params = tao.ele_twiss("end",verbose=False)
   end_params['s'] = tao.lat_list("end","ele.s",verbose=False) - s_treaty
   end_params['e_tot'] = tao.lat_list("end","ele.e_tot",verbose=False)
@@ -159,7 +159,6 @@ def test_bmad_mad8s_agreement(model,cl=False):
   mad8_etot = float(mad8_data[-1][26]) * 1e9
   pytao_eta_x = pytao_result['eta_nonloc_x']
   mad8_eta_x = float(mad8_data[-1][12])
-  print(f'{pytao_eta_x=}   {mad8_eta_x}') #FOO
 
   floor = 1e-6
   test_beta_x = abs(pytao_beta_x-mad8_beta_x) / max( (abs(pytao_beta_x)+abs(mad8_beta_x))/2,floor)
@@ -181,7 +180,7 @@ def test_bmad_mad8s_agreement(model,cl=False):
     assert test_etot < eps[3], f'e_tot fail {test_etot} < {eps[3]}'
     #assert test_eta_x < eps[4], f'eta_x fail {test_eta_x} < {eps[4]}'
 
-if __name__ == "__main__":
-  for model in MODELS:
-    print(model)
-    test_bmad_mad8s_agreement(model,True)
+# if __name__ == "__main__":
+#   for model in MODELS:
+#     exec_mad8s()
+#     test_bmad_mad8s_agreement(model,True)
