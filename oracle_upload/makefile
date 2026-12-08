@@ -36,7 +36,7 @@ LINES_MODELS   = $(MODELS)
 
 #TWISS_MODELS = sc_sxr sc_hxr sc_bsyd sc_dasel sc_diag0 cu_sxr cu_hxr sc_sxr2 sc_hxr2 sc_bsyd2 sc_dasel2 sc_diag02 sc_diagis
 #TWISS_MODELS = sc_sxr_beam0 sc_hxr_beam0 sc_bsyd_beam0 sc_dasel_beam0 sc_diag0_beam0 cu_sxr cu_hxr
-OPTICS ?= 11NOV2026s
+OPTICS ?= 09DEC2026s
 
 # Expand model-specific files
 PLOTS_PDFS = $(foreach model,$(PLOT_MODELS),$(model)_plots.pdf)
@@ -135,8 +135,7 @@ docs: $(PLOTS_PDFS) $(LINES_ALLS) $(DOTS) $(DOTS_PDFS) $(MAPICON_PNGS) opticsico
 
 oracle_upload: $(PRINT_FILES) $(TWISS_DATS) $(ELEMENTDEVICES) ips.dump AD_ACCEL-$(OPTICS).txt BSY-AD_ACCEL-$(OPTICS).txt AD_ACCEL-extra-$(OPTICS).txt BSC-AD_ACCEL-$(OPTICS).txt $(BSC_TXTS)
 
-#stage : $(PRINT_FILES) $(TWISS_DATS) $(PLOTS_PDFS) $(SURVEY_TAPES) docs $(ELEMENTDEVICES)
-stage :
+stage : $(PRINT_FILES) $(TWISS_DATS) $(PLOTS_PDFS) $(SURVEY_TAPES) docs $(ELEMENTDEVICES)
 	mkdir -p installstage/opt installstage/src
 	rsync -az $(SURVEY_TAPES) $(PRINT_FILES) $(TWISS_DATS) $(PLOTS_PDFS) $(WEB) installstage
 	rsync -az $(DOTS) $(DOTS_PDFS) $(MAPICON_PNGS) $(LINES_DATS) $(WEB) $(ELEMENTDEVICES) installstage/opt
