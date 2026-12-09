@@ -8,13 +8,15 @@
       - Using dist_source_me is discouraged, as it can cause the wrong libraries to be used by pytao because it results in a mixed conda / bmad repo environment.
       - e.g. `export MAD8_TO_BMAD=~/DATA/forks/bmad-ecosystem/util_programs/mad_to_bmad/mad8_to_bmad.py`
 3. Run $LCLS_LATTICE/bmad/conversion/slac_to_bmad.py
-4. Fix formatting of `SETK2scLEI.bmad`.  Run `git diff bmad/master/SETK2scLEI.bmad`.
-5. Comment out `e0` and `ei` definitions in `LCLS2sc_master.bmad`.  These are set elsewhere.
-6. Comment out `fracl1` and `fracl1lei` in CM_SWAVE.bmad.  These are set elsewhere.
-7. Comment out `lhhnum` in INJ.bmad.  This is set elsewhere.
-8. Compare QA and QE settings in Bmad cu_sxr.lat.bmad and cu_hxr.lat.bmad files to mad/LCLS2cu.xsif.
-9. In IHJ.bmad replace `emass` with `m_electron`
-10. Check if beginning twiss in `mad/LCLS2sc_master.xsif` have been updated.  If so, `bmad/master/gunb/beginning_BEGGUNB.bmad` needs to be updated with new BX0, AX0, etc.
+4. Loose ends:
+   - Fix formatting of `SETK2scLEI.bmad`.  Run `git diff bmad/master/SETK2scLEI.bmad`.
+   - Comment out `e0` and `ei` definitions in `LCLS2sc_master.bmad`.  These are set elsewhere.
+   - Comment out `fracl1` and `fracl1lei` in CM_SWAVE.bmad.  These are set elsewhere.
+   - Comment out `lhhnum` in INJ.bmad.  This is set elsewhere.
+   - Compare QA and QE settings in Bmad cu_sxr.lat.bmad and cu_hxr.lat.bmad files to mad/LCLS2cu.xsif.
+   - In IHJ.bmad replace `emass` with `m_electron`
+   - Check if beginning twiss in `mad/LCLS2sc_master.xsif` have been updated.  If so, `bmad/master/gunb/beginning_BEGGUNB.bmad` needs to be updated with new BX0, AX0, etc.
+   - Ensure that new elements have a proper entry in `oracle_upload/unified_keys.dat`
 11. Rematch SC ENDL1B using sc_sxr/tao.init q_L1[2:5] and L1[1:6].  L1 data updated from ENDL1B in mad/SC_SXR_GUN_CI
    - Store the updated QC011, QC012, QCM02, and QCM03 settings in `bmad/master/sc/sc_linac_settings.bmad`
 11. If `mad/LCLS2cu_main.mad8` has been updated, manually update `CuH_SC_QUADS.bmad` and `CuS_SC_QUADS.bmad`.
