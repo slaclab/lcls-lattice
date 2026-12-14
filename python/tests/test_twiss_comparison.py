@@ -77,15 +77,15 @@ def get_global_eta(tao):
   eta_nonloc_x = [r["model_value"] for r in tao.data_d_array("nl", "x")]
   return eta_nonloc_x
 
-#def get_active_fixer(tao):
-#  names = tao.lat_list("fixer::*", "ele.name") 
-#  print(names)
-#  active = []
-#  for ele in [tao.ele(name) for name in names]:
-#    if ele.head.is_on:
-#      print(ele.head.s_start)
-#      return ele.name
-#  return "beginning"
+# def get_active_fixer(tao):
+#   names = tao.lat_list("fixer::*", "ele.name") 
+#   print(names)
+#   active = []
+#   for ele in [tao.ele(name) for name in names]:
+#     if ele.head.is_on:
+#       print(ele.head.s_start)
+#       return ele.name
+#   return "beginning"
 
 def get_used_line(tao):
   out = tao.cmd(f"show universe")

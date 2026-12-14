@@ -33,6 +33,9 @@ MODELS=['sc_sxr','sc_hxr','sc_bsyd','sc_diag0','sc_dasel','sc_diag02', 'sc_diagi
         'sc_sxr_beam0','sc_hxr_beam0','sc_bsyd_beam0','sc_dasel_beam0','sc_diag0_beam0']
 #MODELS=['sc_sxr','sc_hxr','sc_bsyd','sc_diag0', 'cu_sxr', 'cu_hxr', 'sc_dasel', 'sc_diag02', 'sc_diagis']
 #BEAM0_LATS=['sc_sxr','sc_hxr','sc_bsyd','sc_diag0','sc_dasel']
+
+USE_FIXER = {}
+USE_FIXER['sc_sxr'] = 'fixer_beam0'
 LATFILE = {}
 for model in MODELS:
   LATFILE[model] = f'{LCLS_LATTICE_ENV}/bmad/survey_models/{model}.lat.bmad'
@@ -71,7 +74,16 @@ def double_round_new(x, ndigits):
   q = Decimal(1).scaleb(-ndigits)           # 10**(-ndigits)
   return float(d.quantize(q, rounding=ROUND_HALF_UP))
 
-header = '#name           key         ' + ''.join([f'{p:>19s}' for p in params]) + f'{"local_eta_x":>19s}' + '\n'
+def get_active_fixer(tao):
+  names = tao.lat_list("fixer::*", "ele.name") 
+  active = []
+  for ele in [tao.ele(name) for name in names]:
+    if ele.head.is_on:
+      return ele.name
+  return "beginning"
+
+
+header  = '#name           key         ' + ''.join([f'{p:>19s}' for p in params]) + f'{"global_eta_x":>19s}' + '\n'
 
 def get_global_eta(tao):
   ix_eles = tao.lat_list('*', 'ele.ix_ele')
@@ -92,18 +104,16 @@ def process_model(model):
   with open(model+'_twiss.dat','w') as f:
     f.write(f'# Linux    Bmad Twiss/{timestamp}\n')
     tao = Tao(lattice_file=LATFILE[model], noplot=True)
+    #move start point to beginning for global dispersion calculation
+    if model in USE_FIXER:
+      print(f'using fixer for {model}')
+      tao.cmd(f'fixer save {USE_FIXER[model]}')
+      tao.cmd(f'fixer activate {USE_FIXER[model]}')
+    active_fixer = get_active_fixer(tao)
+    header2 = f'# active fixer is {active_fixer}\n'
+    f.write(header2)
     eta_nonloc_x = get_global_eta(tao)
     ix_eles = tao.lat_list('*', 'ele.ix_ele')
-    #!#!#!#!
-    #n = len(ix_eles)
-    #tao.cmd(f"pipe data_d2_create 1@nl^^1^^x^^1^^{n}")
-    #tao.cmd("set global lattice_calc_on = F")
-    #for i, ix in enumerate(ix_eles, start=1):
-    #  tao.cmd(f"set data -silent nl.x[{i}]|data_type = eta_nonloc.x")      # applies to the whole d1 array
-    #  tao.cmd(f"set data nl.x[{i}]|ele_name = {ix}")
-    #tao.cmd("set global lattice_calc_on = T")
-    #eta_nonloc_x = [r["model_value"] for r in tao.data_d_array("nl", "x")]
-    #!#!#!#!
 
     suml = 0
     for ix in ix_eles[:-1]:
