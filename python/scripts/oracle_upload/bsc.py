@@ -38,6 +38,7 @@ class Element:
   eta_x: float
   eta_y: float
   e_tot: float
+  glo_eta_x: float
 
   def __post_init__(self):
     self.s = float(self.s)
@@ -48,6 +49,7 @@ class Element:
     self.eta_x = float(self.eta_x)
     self.eta_y = float(self.eta_y)
     self.e_tot = float(self.e_tot)*1e-9  # [GeV]
+    self.glo_eta_x = float(self.glo_eta_x)
 
 @dataclass
 class Lattice:
@@ -89,16 +91,25 @@ with open('ips.dump','r') as f:
   for line in f:
     if not line.startswith("#"):
       parts = line.split()
-      #name_ = parts[4].removesuffix('?')
-      name_ = parts[4]
-      ips_raw.append([parts[0], int(parts[1]), name_])
+      ips_raw.append([parts[0], int(parts[1]), parts[2]])
 
 #Filter ips data for only those in MODELS.
 #The implicit sorting of ips by MODELS is importantant.
-MODELS = ['sc_sxr', 'sc_hxr', 'cu_hxr', 'sc_bsyd', 'sc_diag0', 'cu_sxr', 'sc_dasel', 'sc_diag02', 'sc_diagis']
+MODELS = ['cu_hxr', 'sc_sxr', 'sc_hxr', 'sc_bsyd', 'sc_diag0', 'cu_sxr', 'sc_dasel', 'sc_diag02', 'sc_diagis']
+MODEL0 = {}
+MODEL0['cu_hxr'] = 'LOADLOCK'
+MODEL0['sc_sxr'] = 'BEGGUNB'
+MODEL0['sc_hxr'] = 'BEAM0'
+MODEL0['cu_sxr'] = 'LOADLOCK'
+MODEL0['sc_bsyd'] = 'BEAM0'
+MODEL0['sc_diag0'] = 'BEAM0'
+MODEL0['sc_dasel'] = 'BEGSPA'
+MODEL0['sc_diag02'] = 'BEAM0LEI'
+MODEL0['sc_diagis'] = 'BEAM0LEI'
+#MODELS = ['sc_sxr','sc_hxr','cu_hxr']
 ips = []
-for model_name in MODELS:
-  for entry in ips_raw:
+for entry in ips_raw:
+  for model_name in MODELS:
     if entry[0] == model_name:
       ips.append(entry)
 
@@ -210,9 +221,16 @@ for model in MODELS:
   Emax = 4.0
   fname = f'BSC_{model}.txt'
   fout = open(fname,'w')
+  print(f'Writing {fname}')
   fout.write('#ELEMENT              S (m)        BSCd (mm)    +BSCx (mm)     -BSCx (mm)    +BSCy (mm)     -BSCy (mm)\n')
   bsc_data[model] = [['','',0,0,0] for _ in lat.elements]
+  start = False
   for ix,ele in enumerate(lat.elements):
+    if not start:
+      if ele.name == MODEL0[model]:
+        start = True
+    if not start:
+      continue
     if model.startswith('cu_') and ix < i_BSY:
       continue
     if ele.name.endswith('?'):
@@ -318,7 +336,17 @@ for rows in bsc_data.values():
       if item[0] == name:
         item[2:] = max_item[2:]  # rows are lists, so this modifies bsc_data in place
 
-# ----------------------------------------------------
+#---------------------------------------------------------
+# Convert bsc_data to dict to avoid rube goldberg indexing 
+#---------------------------------------------------------
+bsc_data2 = {}
+for model, rows in bsc_data.items():
+  d = bsc_data2.setdefault(model, {})
+  for ix, (name, key, dia, xid, yid) in enumerate(rows):
+    if name:
+      d[name] = val = [dia, xid, yid]
+
+#-----------------------------------------------------
 # write to AD_ACCEL collated output file
 #-----------------------------------------------------
 hxr_offset = sc_hxr_marker - cu_hxr_marker
@@ -327,21 +355,51 @@ fname=f'BSC-AD_ACCEL-{optics}.txt'
 filepath = Path(outdir+'/'+fname)
 filepath.parent.mkdir(parents=True, exist_ok=True)
 with filepath.open('w') as f_all:
+  print(f'Writing {fname}')
   f_all.write("#ELEMENT, Stayclear Dia (mm), +Horz (mm), -Horz (mm), +Vert (mm), -Vert (mm)\n")
   for model_name,ordinal,name in ips:
     if ordinal < 0:
       f_all.write(f'{name}, {0:>10.6e}, {0:>10.6e}, {0:>10.6e}, {0:>10.6e}, {0:>10.6e}\n')
+      continue
     ordinal_offset_ = ordinal_offset[model_name]
     if model_name == 'cu_hxr':
       if ordinal < cu_hxr_marker:
         continue
       model_name = 'sc_hxr'
       ordinal = ordinal + hxr_offset
-    if bsc_data[model_name][ordinal][0] != '':
-      x = bsc_data[model_name][ordinal + ordinal_offset_]
-      if x[0] != name.removesuffix('?'):
-        print(f'WARNING.  For {model_name}, ips.dump name >{name}< not match {model_name}_twiss.dat name >{x[0]}<')
-      f_all.write(f'{name}, {x[2]:>10.6e}, {x[3]:>10.6e},{-x[3]:>10.6e}, {x[4]:>10.6e},{-x[4]:>10.6e}\n')
+
+    if name.removesuffix('?') in bsc_data2[model_name]:
+      x = bsc_data2[model_name][name.removesuffix('?')]
+      f_all.write(f'{name}, {x[0]:>10.6e}, {x[1]:>10.6e},{-x[1]:>10.6e}, {x[2]:>10.6e},{-x[2]:>10.6e}\n')
+    else:
+      f_all.write(f'{name}, {0.0:>10.6e}, {0.0:>10.6e},{-0.0:>10.6e}, {0.0:>10.6e},{-0.0:>10.6e}\n')
+
+#  #-----------------------------------------------------
+#  # write to AD_ACCEL collated output file
+#  #-----------------------------------------------------
+#  hxr_offset = sc_hxr_marker - cu_hxr_marker
+#  outdir='oracle_upload'
+#  fname=f'BSC-AD_ACCEL-{optics}.txt'
+#  filepath = Path(outdir+'/'+fname)
+#  filepath.parent.mkdir(parents=True, exist_ok=True)
+#  with filepath.open('w') as f_all:
+#    print(f'Writing {fname}')
+#    f_all.write("#ELEMENT, Stayclear Dia (mm), +Horz (mm), -Horz (mm), +Vert (mm), -Vert (mm)\n")
+#    for model_name,ordinal,name in ips:
+#      if ordinal < 0:
+#        f_all.write(f'{name}, {0:>10.6e}, {0:>10.6e}, {0:>10.6e}, {0:>10.6e}, {0:>10.6e}\n')
+#        continue
+#      ordinal_offset_ = ordinal_offset[model_name]
+#      if model_name == 'cu_hxr':
+#        if ordinal < cu_hxr_marker:
+#          continue
+#        model_name = 'sc_hxr'
+#        ordinal = ordinal + hxr_offset
+#      if bsc_data[model_name][ordinal][0] != '':
+#        x = bsc_data[model_name][ordinal + ordinal_offset_]
+#        if x[0] != name.removesuffix('?'):
+#          print(f'WARNING.  For {model_name}, ips.dump name >{name}< not match {model_name}_twiss.dat name >{x[0]}<')
+#        f_all.write(f'{name}, {x[2]:>10.6e}, {x[3]:>10.6e},{-x[3]:>10.6e}, {x[4]:>10.6e},{-x[4]:>10.6e}\n')
 
 
 

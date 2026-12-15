@@ -25,17 +25,14 @@ if LCLS_LATTICE_ENV is None:
   sys.exit(1)
 
 BDIR = f'{LCLS_LATTICE_ENV}/bmad/'
-#MODELS=['sc_sxr','sc_hxr','sc_bsyd','sc_diag0','sc_dasel','cu_sxr','cu_hxr',
-#        'sc_sxr2','sc_hxr2','sc_bsyd2','sc_dasel2','sc_diag02', 'sc_diagis',
+MODELS = ['sc_sxr', 'sc_hxr', 'cu_hxr', 'sc_bsyd', 'sc_diag0', 'cu_sxr', 'sc_dasel', 'sc_diag02', 'sc_diagis']
+#MODELS=['sc_sxr','sc_hxr','sc_bsyd','sc_diag0','sc_dasel','sc_diag02', 'sc_diagis',
+#        'cu_sxr','cu_hxr','sc_hxr2','sc_sxr2','sc_dasel2','sc_bsyd2',
 #        'sc_sxr_beam0','sc_hxr_beam0','sc_bsyd_beam0','sc_dasel_beam0','sc_diag0_beam0']
-MODELS=['sc_sxr','sc_hxr','sc_bsyd','sc_diag0','sc_dasel','sc_diag02', 'sc_diagis',
-        'cu_sxr','cu_hxr','sc_hxr2','sc_sxr2','sc_dasel2','sc_bsyd2',
-        'sc_sxr_beam0','sc_hxr_beam0','sc_bsyd_beam0','sc_dasel_beam0','sc_diag0_beam0']
-#MODELS=['sc_sxr','sc_hxr','sc_bsyd','sc_diag0', 'cu_sxr', 'cu_hxr', 'sc_dasel', 'sc_diag02', 'sc_diagis']
 #BEAM0_LATS=['sc_sxr','sc_hxr','sc_bsyd','sc_diag0','sc_dasel']
 
 USE_FIXER = {}
-USE_FIXER['sc_sxr'] = 'fixer_beam0'
+#USE_FIXER['sc_sxr'] = 'fixer_beam0'
 LATFILE = {}
 for model in MODELS:
   LATFILE[model] = f'{LCLS_LATTICE_ENV}/bmad/survey_models/{model}.lat.bmad'
@@ -124,7 +121,7 @@ def process_model(model):
       name = tao.lat_list(ix,'ele.name')[0]
       key = tao.lat_list(ix,'ele.key')[0]
       if key.upper() in skips:
-        print(f'skipping {name}')
+        #print(f'skipping {name}')
         continue
       inspect_name = name.split('#')
       split_bend = None
@@ -179,3 +176,5 @@ if __name__ == '__main__':
   # Each worker creates its own Tao instance (Tao is not thread safe, so use processes).
   with Pool(processes=min(len(MODELS), os.cpu_count() or 1)) as pool:
     pool.map(process_model, MODELS, chunksize=1)
+  #for model in MODELS:
+  #  process_model(model)

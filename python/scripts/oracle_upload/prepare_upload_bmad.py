@@ -1668,7 +1668,7 @@ ips = sorted(ips, key=lambda x: (x[0], x[1]))
 
 with open('ips.dump','w') as f:
   f.write('# ordinal_in_froot counted from beam0\n')
-  f.write('# model_name   ordinal_in_froot   keyword   ordinal_in_keyword   name\n')
+  f.write('# model_name   ordinal_in_froot   name\n')
   ix_to_index = {d['ix']: i for i, d in enumerate(file_roots)}
   for ip in ips:
     if ip[0] in froot_beam0_indexes:
@@ -1680,7 +1680,7 @@ with open('ips.dump','w') as f:
     #if ip[1]-ordinal_offset < 0:
     #  continue
     model_name = file_roots[ix_to_index.get(ip[0])]['root']
-    f.write("{:<10} {:<10} {:<10} {:<10} {:<20}\n".format(model_name,ip[1]-ordinal_offset,ip[2],ip[3],ip[4]))
+    f.write("{:<10} {:<10} {:<20}\n".format(model_name,  ip[1]-ordinal_offset,  ip[4]))
     #f.write(f"{' '.join(f'{item:<10}' for item in ip)}\n")
 
     
