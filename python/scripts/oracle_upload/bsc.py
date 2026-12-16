@@ -62,18 +62,23 @@ m_electron =  511e-6
 # BSC Parameters (starting from J. Welch, LCLSII-TN-14-15, 2014)
 min_XID0 = 8e-3    # set minimum X-BSC diameter (m) (except undulator is 0.005 m)
 min_YID0 = 8e-3    # set minimum Y-BSC diameter (m) (except undulator is 0.005 m)
+diag0_aperture = 20.0e-3
+undulator_aperture = 5.0e-3
+emit_worst = 1e-6    # worst case emittance (~2-times nominal)
+nsig = 16    # max. num. sigma (betatron size)
 dE1 = 0.120    # full core energy width in BC1 ( )
 dE2 = 0.036    # full core energy width in BC2 ( )
 dE4 = 0.010    # full core energy width after undulator or BSY dump ( )
-nsig = 16    # max. num. sigma (betatron size)
 steer1 = 1e-3    # max. steering range in und. (+- this value)
 steer2 = 2e-3    # max. steering range everywere else (+- this value)
 dx0 = 5e-3    # hor. addition to FW stay-clear if we are in an R56-compensating-chicane (any of the 4 bends) (m)
 beta_margin = 2.0    # worst case beta scalar
 eta_margin = 1.25    # worst case dispersion scalar (was 1.3 on 20MAR15)
+vern = 0.01    # energy vernier after linac
 EFEL = 0.02    # FEL energy loss after und. (was 2% on 20MAR15)
 xf = 18e-3    # x-offset of beam at OTRDMP with X-band TCAV on (m) - was 15 mm on 07JUL17
 xw = 12e-3    # x-full width of streaked beam at OTRDMP with X-band TCAV on (m) - was 18 mm on 07JUL17
+chirp = 0.01    # FWHM energy spread due to optional linear chirp after linac (was 1% on 20MAR15)
 
 #For DASEL
 A =65e-9  #  m (effective beam admittance)
@@ -134,6 +139,11 @@ def read_twiss_data(model):
   lat.names = [x.name for x in lat.elements]
   return lat
 
+cu_hxr_marker = read_twiss_data('cu_hxr').names.index('BEGBSYH')
+sc_hxr_marker = read_twiss_data('sc_hxr').names.index('BEGBSYH')
+id_dasel_mark = strmatch('BLRDAS',read_twiss_data('sc_dasel').names)[-1] # downstream of BLRDAS
+id_dasel_end = strmatch('ENDBSYA',read_twiss_data('sc_dasel').names)[-1] 
+
 bsc_data={}
 ordinal_offset = {}
 for model in MODELS:
@@ -144,46 +154,47 @@ for model in MODELS:
   else:
     ordinal_offset[model] = 0
 
-  if model == 'cu_hxr':
-    cu_hxr_marker = lat.names.index('BEGBSYH')
-
-  if model == 'sc_hxr':
-    sc_hxr_marker = lat.names.index('BEGBSYH')
-
-  if model == 'sc_dasel':
-    id_dasel_1 = strmatch('BEGSPA',lat.names,False)[0]
-    id_dasel_2 = strmatch('MADUMP',lat.names,False)[-1] # ENDBSYA
-    id_dasel_mark = strmatch('BLRDAS',lat.names)[-1] # downstream of BLRDAS
+  if model == 'sc_diag02':
+    Ejit = 0.005    # estimated FW rel. energy jitter
+  elif model == 'sc_diagis':
+    Ejit = 0.01
+  else: 
+    Ejit = 0.001
 
   if model.startswith('cu_'): # BSC parameters for Cu linac beam
     dE3 = 0.1e-2    # full core energy width in post-linac
-    emit_worst = 1e-6    # worst case emittance (~2-times nominal)
     Etrip = 0.235/2    # largest value @ 2.5 GeV (GeV)
-    Ejit = 0.1e-2    # estimated FW rel. energy jitter
-    vern = 0.01    # energy vernier after linac
-    chirp = 0.01    # FWHM energy spread due to optional linear chirp after linac
-  else:
+  elif model.startswith('sc_'):
     dE3 = 0.016    # full core energy width in post-linac ( )
-    emit_worst = 1e-6    # worst case emittance (~2-times nom.)
     Etrip = 0.016    # one SSA trip (GeV)
-    Ejit = 0.1e-2    # estimated FW rel. energy jitter
-    vern = 0.01    # energy vernier after linac (was 2% on 20MAR15 - set to 1% May 5, 2015 to get Dean's QDOG2 < 50 mm Diam.)
-    chirp = 0.01    # FWHM energy spread due to optional linear chirp after linac (was 1% on 20MAR15)
 
   if model == 'sc_diag0':
     dE0 = 0.04    # full core energy width in DIAG0 - before adding jitter, chirp ( )
+  elif model == 'sc_diag02':
+    chirp = 0
+    dE0 = 0.01    # full core energy width in DIAG0 - before adding jitter, chirp ( )
+  elif model == 'sc_diagis':
+    chirp = 0
+    dE0 = 0.038 # full core energy width in heater area - before adding jitter, chirp ( )
+  else:
+    dE0 = 0.058    # full core energy width in heater area - before adding jitter, chirp ( )
+
+  if model == 'sc_diag0':
     idy = strmatch('TCYDG0',lat.names)[-1]
     idx = strmatch('TCXDG0',lat.names)[-1]
     S_TCYDG0 = lat.elements[idy].s    # S at exit Y-TCAV in DIAG0
     S_TCXDG0 = lat.elements[idx].s    # S at exit X-TCAV in DIAG0
+  elif model == 'sc_diagis':
+    id_tcx = strmatch('TCXDGI',lat.names)[-1]
+    S_TCXDGI = lat.elements[id_tcx].s  # S at exit X-TCAV in DIAGI ... 10 mm minimum BSC d/s
   else:
-    dE0 = 0.058    # full core energy width in heater area - before adding jitter, chirp ( )
     S_TCXDG0 = 1e10    # defualt to TcavX not in this beamline
     S_TCYDG0 = 1e10    # default to TcavY not in this beamline
 
   # Locate certain regions
   if model.startswith('cu_'):
     i_BSY = strmatch('BEGCLTH_0',lat.names)[0]    # entrance to BSY (Cu linac)
+
   S_XRstart=0   
   S_XRterm=0   
   S_TCX01=1e10   
@@ -213,8 +224,8 @@ for model in MODELS:
       R56ids.extend(list(range(id1[0],id2[0]+1)))
 
   # BSC computation
-  esprd=[0 for x in lat.elements]  # make array, initialized to zeros and same size as S
-  xt=[0 for x in lat.elements]    # make array, intitiaized to zeros and same size as S (for XTCAV kick)
+  energy_spread=[0 for x in lat.elements]
+  xt=[0 for x in lat.elements]     # make array, intitiaized to zeros and same size as S (for XTCAV kick)
   XID=[0 for x in lat.elements]    # horizontal stay-clear full height (empty array initially)
   YID=[0 for x in lat.elements]    # vertical stay-clear full height (empty array initially)
   Dia=[0 for x in lat.elements]    # Stay-clear full diameter, if cylindrical chamber (empty array initially)
@@ -237,6 +248,8 @@ for model in MODELS:
       continue
 
     if model == 'sc_dasel':
+      if ix > id_dasel_end:
+        break
       if ix<=id_dasel_mark:
         f=0.5
       else:
@@ -252,40 +265,41 @@ for model in MODELS:
       # min_XID and min_YID
       min_XID=min_XID0;  # default minimum XID
       min_YID=min_YID0;  # default minimum YID
-      if 0.07 < ele.e_tot < 0.12:  # ~heater or DIAG0
-          # set minimum XID/YID (20 mm diam. after RF deflector in DIAG0)
-          if ele.s <= S_TCXDG0:
-              min_XID = min_XID0
-          else:
-              min_XID = 20.0e-3
-          if ele.s <= S_TCYDG0:
-              min_YID = min_YID0
-          else:
-              min_YID = 20.0e-3
-      elif 3.7 < ele.e_tot < 8.2:  # post-linac
-          if S_XRstart <= ele.s <= S_XRterm:  # in undulator
-              min_XID = 5e-3  # minimum XID for undulator (m)
-              min_YID = 5e-3  # minimum YID for undulator (m)
+      if model == 'sc_diagis':
+        if ele.s > S_TCXDGI:
+            min_XID = diag0_aperture
+      else:
+        if 0.07 < ele.e_tot < 0.12:  # ~heater or DIAG0
+            # set minimum XID/YID (20 mm diam. after RF deflector in DIAG0)
+            if ele.s > S_TCXDG0:
+                min_XID = diag0_aperture
 
-      # esprd
+            if ele.s > S_TCYDG0:
+                min_YID = diag0_aperture
+
+        elif 3.7 < ele.e_tot < 8.2:  # post-linac
+            if S_XRstart <= ele.s <= S_XRterm:  # in undulator
+                min_XID = undulator_aperture  # minimum XID for undulator (m)
+                min_YID = undulator_aperture  # minimum YID for undulator (m)
+
+      # energy spread
       E = min(ele.e_tot,Emax)
-      emit = emit_worst / (E/m_electron); # emitance along machine
       if 0.07 < ele.e_tot < 0.12:  # heater or DIAG0
-          esprd[ix] = dE0 + 2*chirp + 2*Ejit
+          energy_spread[ix] = dE0 + 2*chirp + 2*Ejit
       elif 0.22 < ele.e_tot < 0.28:  # BC1
-          esprd[ix] = dE1 + 2*chirp + 2*Ejit
+          energy_spread[ix] = dE1 + 2*chirp + 2*Ejit
       elif 1.3 < ele.e_tot < 1.9:  # BC2
-          esprd[ix] = dE2 + chirp + 2*Ejit + Etrip/E
+          energy_spread[ix] = dE2 + chirp + 2*Ejit + Etrip/E
       elif 3.7 < ele.e_tot < 8.2:
           # post-linac (includes LCLS2cuS)
           # 3.8->3.7 & 4.2->8.2 for LCLSII-HE (July 17, 2017)
           if ele.s < S_XRstart:  # before undulator
-              esprd[ix] = dE3 + chirp + vern + Ejit + Etrip/E  # includes LCLS2cuS
+              energy_spread[ix] = dE3 + chirp + vern + Ejit + Etrip/E  # includes LCLS2cuS
           elif ele.s > S_XRterm:  # after undulator
               if S_XRterm > 0:
-                  esprd[ix] = dE4 + chirp + vern + EFEL + Ejit + Etrip/E  # HXR or SXR
+                  energy_spread[ix] = dE4 + chirp + vern + EFEL + Ejit + Etrip/E  # HXR or SXR
               else:
-                  esprd[ix] = dE4 + chirp + vern + Ejit + Etrip/E  # in BSY dumpline
+                  energy_spread[ix] = dE4 + chirp + vern + Ejit + Etrip/E  # in BSY dumpline
 
       # steer
       if S_XRstart <= ele.s <= S_XRterm:
@@ -301,8 +315,10 @@ for model in MODELS:
       # xt = (offset_from_tcav + haf_width_from_tcav) * sqrt(beta/tcav_beta) * sin(phi-phi0)/sin(dump_phi-phi0)
       # XID[IX] = 0.5 * 2*nsig*sqrt(emit*beta*beta_scaler) + eta_scaler*|eta|*energy_spread_estimate + 2*steering_error * 2*xt + chicane_extra
 
-      XID_ = 2*nsig*np.sqrt(emit*ele.beta_a*beta_margin) + eta_margin*np.abs(ele.eta_x)*esprd[ix] + 2*steer + 2*xt[ix] + dx
-      YID_ = 2*nsig*np.sqrt(emit*ele.beta_b*beta_margin) + eta_margin*np.abs(ele.eta_y)*esprd[ix] + 2*steer
+      emit = emit_worst / (E/m_electron); # emitance along machine
+
+      XID_ = 2*nsig*np.sqrt(emit*ele.beta_a*beta_margin) + eta_margin*np.abs(ele.eta_x)*energy_spread[ix] + 2*steer + 2*xt[ix] + dx
+      YID_ = 2*nsig*np.sqrt(emit*ele.beta_b*beta_margin) + eta_margin*np.abs(ele.eta_y)*energy_spread[ix] + 2*steer
 
       XID[ix] = 1e3/2*float(max(XID_, min_XID))
       YID[ix] = 1e3/2*float(max(YID_, min_YID))
