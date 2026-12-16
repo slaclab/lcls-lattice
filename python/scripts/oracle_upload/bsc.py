@@ -79,12 +79,12 @@ EFEL = 0.02    # FEL energy loss after und. (was 2% on 20MAR15)
 xf = 18e-3    # x-offset of beam at OTRDMP with X-band TCAV on (m) - was 15 mm on 07JUL17
 xw = 12e-3    # x-full width of streaked beam at OTRDMP with X-band TCAV on (m) - was 18 mm on 07JUL17
 chirp = 0.01    # FWHM energy spread due to optional linear chirp after linac (was 1% on 20MAR15)
+Emax = 4.0
 
 #For DASEL
 A =65e-9  #  m (effective beam admittance)
 dp =0.02  #  1 (beam maximum relative energy error in the S30XL)
 D =0.002  #  m (maximum residual beam orbit in S30XL)
-
 
 if len(sys.argv) > 1:
   optics = sys.argv[1]
@@ -205,7 +205,6 @@ for model in MODELS:
       R56ids.extend(list(range(id1[0],id2[0]+1)))
 
   # BSC computation
-  Emax = 4.0
   fname = f'BSC_{model}.txt'
   fout = open(fname,'w')
   print(f'Writing {fname}')
@@ -270,7 +269,6 @@ for model in MODELS:
           energy_spread = dE2 + chirp + 2*Ejit + Etrip/E
       elif 3.7 < ele.e_tot < 8.2:
           # post-linac (includes LCLS2cuS)
-          # 3.8->3.7 & 4.2->8.2 for LCLSII-HE (July 17, 2017)
           if ele.s < S_XRstart:  # before undulator
               energy_spread = dE3 + chirp + vern + Ejit + Etrip/E  # includes LCLS2cuS
           elif ele.s > S_XRterm:  # after undulator
