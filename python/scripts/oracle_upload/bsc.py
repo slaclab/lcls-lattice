@@ -91,19 +91,12 @@ if len(sys.argv) > 1:
 else:
   optics = 'TEST'
 
-ips_raw = []
-with open('ips.dump','r') as f:
-  for line in f:
-    if not line.startswith("#"):
-      parts = line.split()
-      ips_raw.append([parts[0], int(parts[1]), parts[2]])
-
 #Filter ips data for only those in MODELS.
 #The implicit sorting of ips by MODELS is importantant.
 MODELS = ['cu_hxr', 'sc_sxr', 'sc_hxr', 'sc_bsyd', 'sc_diag0', 'cu_sxr', 'sc_dasel', 'sc_diag02', 'sc_diagis']
 MODEL0 = {}
-MODEL0['cu_hxr'] = 'LOADLOCK'
-MODEL0['sc_sxr'] = 'BEGGUNB'
+MODEL0['cu_hxr'] = 'BEGBSYH'
+MODEL0['sc_sxr'] = 'BEAM0'
 MODEL0['sc_hxr'] = 'BEAM0'
 MODEL0['cu_sxr'] = 'LOADLOCK'
 MODEL0['sc_bsyd'] = 'BEAM0'
@@ -111,14 +104,10 @@ MODEL0['sc_diag0'] = 'BEAM0'
 MODEL0['sc_dasel'] = 'BEGSPA'
 MODEL0['sc_diag02'] = 'BEAM0LEI'
 MODEL0['sc_diagis'] = 'BEAM0LEI'
-#MODELS = ['sc_sxr','sc_hxr','cu_hxr']
-ips = []
-for entry in ips_raw:
-  for model_name in MODELS:
-    if entry[0] == model_name:
-      ips.append(entry)
 
-#n_eles = {}
+with open('ips.dump') as f:
+  rows = (line.split() for line in f if not line.startswith('#'))
+  ips = [[p[0], p[1]] for p in rows if p[0] in MODELS]
 
 # The following cavities need to have A/B stripped from the end of their names.
 cavs_to_fix_name = [f'CAVL{n:02d}5' for n in range(0,60)]
@@ -139,20 +128,12 @@ def read_twiss_data(model):
   lat.names = [x.name for x in lat.elements]
   return lat
 
-cu_hxr_marker = read_twiss_data('cu_hxr').names.index('BEGBSYH')
-sc_hxr_marker = read_twiss_data('sc_hxr').names.index('BEGBSYH')
 id_dasel_mark = strmatch('BLRDAS',read_twiss_data('sc_dasel').names)[-1] # downstream of BLRDAS
 id_dasel_end = strmatch('ENDBSYA',read_twiss_data('sc_dasel').names)[-1] 
 
 bsc_data={}
-ordinal_offset = {}
 for model in MODELS:
   lat = read_twiss_data(model)
-
-  if model in ['sc_sxr','sc_hxr','sc_bsyd','sc_diag0','sc_dasel']:
-    ordinal_offset[model] = lat.names.index('BEAM0') - 1
-  else:
-    ordinal_offset[model] = 0
 
   if model == 'sc_diag02':
     Ejit = 0.005    # estimated FW rel. energy jitter
@@ -224,11 +205,6 @@ for model in MODELS:
       R56ids.extend(list(range(id1[0],id2[0]+1)))
 
   # BSC computation
-  energy_spread=[0 for x in lat.elements]
-  xt=[0 for x in lat.elements]     # make array, intitiaized to zeros and same size as S (for XTCAV kick)
-  XID=[0 for x in lat.elements]    # horizontal stay-clear full height (empty array initially)
-  YID=[0 for x in lat.elements]    # vertical stay-clear full height (empty array initially)
-  Dia=[0 for x in lat.elements]    # Stay-clear full diameter, if cylindrical chamber (empty array initially)
   Emax = 4.0
   fname = f'BSC_{model}.txt'
   fout = open(fname,'w')
@@ -242,6 +218,7 @@ for model in MODELS:
         start = True
     if not start:
       continue
+    
     if model.startswith('cu_') and ix < i_BSY:
       continue
     if ele.name.endswith('?'):
@@ -254,8 +231,8 @@ for model in MODELS:
         f=0.5
       else:
         f=1
-      XID[ix] = 1e3*float((np.sqrt(A*ele.beta_a) + np.abs(ele.eta_x*dp) + f*D))
-      YID[ix] = 1e3*float((np.sqrt(A*ele.beta_b) + np.abs(ele.eta_y*dp) + f*D))
+      XID = 1e3*float((np.sqrt(A*ele.beta_a) + np.abs(ele.eta_x*dp) + f*D))
+      YID = 1e3*float((np.sqrt(A*ele.beta_b) + np.abs(ele.eta_y*dp) + f*D))
     else:
       if ix in R56ids:
         dx=dx0  # horizontal stay-clear addition for R56-compensating chicanes
@@ -284,49 +261,47 @@ for model in MODELS:
 
       # energy spread
       E = min(ele.e_tot,Emax)
+      energy_spread = 0
       if 0.07 < ele.e_tot < 0.12:  # heater or DIAG0
-          energy_spread[ix] = dE0 + 2*chirp + 2*Ejit
+          energy_spread = dE0 + 2*chirp + 2*Ejit
       elif 0.22 < ele.e_tot < 0.28:  # BC1
-          energy_spread[ix] = dE1 + 2*chirp + 2*Ejit
+          energy_spread = dE1 + 2*chirp + 2*Ejit
       elif 1.3 < ele.e_tot < 1.9:  # BC2
-          energy_spread[ix] = dE2 + chirp + 2*Ejit + Etrip/E
+          energy_spread = dE2 + chirp + 2*Ejit + Etrip/E
       elif 3.7 < ele.e_tot < 8.2:
           # post-linac (includes LCLS2cuS)
           # 3.8->3.7 & 4.2->8.2 for LCLSII-HE (July 17, 2017)
           if ele.s < S_XRstart:  # before undulator
-              energy_spread[ix] = dE3 + chirp + vern + Ejit + Etrip/E  # includes LCLS2cuS
+              energy_spread = dE3 + chirp + vern + Ejit + Etrip/E  # includes LCLS2cuS
           elif ele.s > S_XRterm:  # after undulator
               if S_XRterm > 0:
-                  energy_spread[ix] = dE4 + chirp + vern + EFEL + Ejit + Etrip/E  # HXR or SXR
+                  energy_spread = dE4 + chirp + vern + EFEL + Ejit + Etrip/E  # HXR or SXR
               else:
-                  energy_spread[ix] = dE4 + chirp + vern + Ejit + Etrip/E  # in BSY dumpline
+                  energy_spread = dE4 + chirp + vern + Ejit + Etrip/E  # in BSY dumpline
 
       # steer
       if S_XRstart <= ele.s <= S_XRterm:
-          steer = steer1 # in undulator
+          steer = steer1  # in undulator
       else:
           steer = steer2  # default steering range
 
       # xt
+      xt = 0
       if ele.s > S_TCX01:
-        xt[ix] = (xf + xw/2) * np.sqrt(ele.beta_a/bxf) * np.sin(ele.phi_a - mx0) / np.sin(mxf - mx0)
-
-      # energy_spread_estimate = region_specific_base_dE + 2*optional_chirp + 2*jitter + dE_SSA_trip
-      # xt = (offset_from_tcav + haf_width_from_tcav) * sqrt(beta/tcav_beta) * sin(phi-phi0)/sin(dump_phi-phi0)
-      # XID[IX] = 0.5 * 2*nsig*sqrt(emit*beta*beta_scaler) + eta_scaler*|eta|*energy_spread_estimate + 2*steering_error * 2*xt + chicane_extra
+        xt = (xf + xw/2) * np.sqrt(ele.beta_a/bxf) * np.sin(ele.phi_a - mx0) / np.sin(mxf - mx0)
 
       emit = emit_worst / (E/m_electron); # emitance along machine
 
-      XID_ = 2*nsig*np.sqrt(emit*ele.beta_a*beta_margin) + eta_margin*np.abs(ele.eta_x)*energy_spread[ix] + 2*steer + 2*xt[ix] + dx
-      YID_ = 2*nsig*np.sqrt(emit*ele.beta_b*beta_margin) + eta_margin*np.abs(ele.eta_y)*energy_spread[ix] + 2*steer
+      XID_ = 2*nsig*np.sqrt(emit*ele.beta_a*beta_margin) + eta_margin*np.abs(ele.eta_x)*energy_spread + 2*steer + 2*xt + dx
+      YID_ = 2*nsig*np.sqrt(emit*ele.beta_b*beta_margin) + eta_margin*np.abs(ele.eta_y)*energy_spread + 2*steer
 
-      XID[ix] = 1e3/2*float(max(XID_, min_XID))
-      YID[ix] = 1e3/2*float(max(YID_, min_YID))
+      XID = 1e3/2*float(max(XID_, min_XID))
+      YID = 1e3/2*float(max(YID_, min_YID))
 
-    Dia[ix] = 2*float(np.sqrt(XID[ix]**2 + YID[ix]**2))
-    bsc_data[model][ix] = [ele.name, ele.key, Dia[ix], XID[ix], YID[ix]]
+    Dia = 2*float(np.sqrt(XID**2 + YID**2))
+    bsc_data[model][ix] = [ele.name, ele.key, Dia, XID, YID]
 
-    fout.write('{:<16s}  {:>10.6e}  {:>10.6e}  {:>10.6e}  {:>10.6e}  {:>10.6e}  {:>10.6e}\n'.format(ele.name.rstrip('_'), ele.s, Dia[ix], XID[ix], -XID[ix], YID[ix], -YID[ix]))
+    fout.write('{:<16s}  {:>10.6e}  {:>10.6e}  {:>10.6e}  {:>10.6e}  {:>10.6e}  {:>10.6e}\n'.format(ele.name.rstrip('_'), ele.s, Dia, XID, -XID, YID, -YID))
   fout.close()
 
 
@@ -365,7 +340,6 @@ for model, rows in bsc_data.items():
 #-----------------------------------------------------
 # write to AD_ACCEL collated output file
 #-----------------------------------------------------
-hxr_offset = sc_hxr_marker - cu_hxr_marker
 outdir='oracle_upload'
 fname=f'BSC-AD_ACCEL-{optics}.txt'
 filepath = Path(outdir+'/'+fname)
@@ -373,55 +347,19 @@ filepath.parent.mkdir(parents=True, exist_ok=True)
 with filepath.open('w') as f_all:
   print(f'Writing {fname}')
   f_all.write("#ELEMENT, Stayclear Dia (mm), +Horz (mm), -Horz (mm), +Vert (mm), -Vert (mm)\n")
-  for model_name,ordinal,name in ips:
-    if ordinal < 0:
-      f_all.write(f'{name}, {0:>10.6e}, {0:>10.6e}, {0:>10.6e}, {0:>10.6e}, {0:>10.6e}\n')
-      continue
-    ordinal_offset_ = ordinal_offset[model_name]
+  begbsyh_seen = False
+  for model_name,name in ips:
     if model_name == 'cu_hxr':
-      if ordinal < cu_hxr_marker:
+      begbsyh_seen |= (name == 'BEGBSYH')
+      if not begbsyh_seen:
         continue
       model_name = 'sc_hxr'
-      ordinal = ordinal + hxr_offset
 
     if name.removesuffix('?') in bsc_data2[model_name]:
       x = bsc_data2[model_name][name.removesuffix('?')]
       f_all.write(f'{name}, {x[0]:>10.6e}, {x[1]:>10.6e},{-x[1]:>10.6e}, {x[2]:>10.6e},{-x[2]:>10.6e}\n')
     else:
       f_all.write(f'{name}, {0.0:>10.6e}, {0.0:>10.6e},{-0.0:>10.6e}, {0.0:>10.6e},{-0.0:>10.6e}\n')
-
-#  #-----------------------------------------------------
-#  # write to AD_ACCEL collated output file
-#  #-----------------------------------------------------
-#  hxr_offset = sc_hxr_marker - cu_hxr_marker
-#  outdir='oracle_upload'
-#  fname=f'BSC-AD_ACCEL-{optics}.txt'
-#  filepath = Path(outdir+'/'+fname)
-#  filepath.parent.mkdir(parents=True, exist_ok=True)
-#  with filepath.open('w') as f_all:
-#    print(f'Writing {fname}')
-#    f_all.write("#ELEMENT, Stayclear Dia (mm), +Horz (mm), -Horz (mm), +Vert (mm), -Vert (mm)\n")
-#    for model_name,ordinal,name in ips:
-#      if ordinal < 0:
-#        f_all.write(f'{name}, {0:>10.6e}, {0:>10.6e}, {0:>10.6e}, {0:>10.6e}, {0:>10.6e}\n')
-#        continue
-#      ordinal_offset_ = ordinal_offset[model_name]
-#      if model_name == 'cu_hxr':
-#        if ordinal < cu_hxr_marker:
-#          continue
-#        model_name = 'sc_hxr'
-#        ordinal = ordinal + hxr_offset
-#      if bsc_data[model_name][ordinal][0] != '':
-#        x = bsc_data[model_name][ordinal + ordinal_offset_]
-#        if x[0] != name.removesuffix('?'):
-#          print(f'WARNING.  For {model_name}, ips.dump name >{name}< not match {model_name}_twiss.dat name >{x[0]}<')
-#        f_all.write(f'{name}, {x[2]:>10.6e}, {x[3]:>10.6e},{-x[3]:>10.6e}, {x[4]:>10.6e},{-x[4]:>10.6e}\n')
-
-
-
-
-
-
 
 
 

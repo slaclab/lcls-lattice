@@ -1671,18 +1671,8 @@ with open('ips.dump','w') as f:
   f.write('# model_name   ordinal_in_froot   name\n')
   ix_to_index = {d['ix']: i for i, d in enumerate(file_roots)}
   for ip in ips:
-    if ip[0] in froot_beam0_indexes:
-      # then beam0 exists in the file.  offset ordinals by this amount.  ips.dump is used for bsc calculation,
-      # which starts from beam0
-      ordinal_offset = froot_beam0_indexes[ip[0]] - 1
-    else:
-      ordinal_offset = 0
-    #if ip[1]-ordinal_offset < 0:
-    #  continue
     model_name = file_roots[ix_to_index.get(ip[0])]['root']
-    f.write("{:<10} {:<10} {:<20}\n".format(model_name,  ip[1]-ordinal_offset,  ip[4]))
-    #f.write(f"{' '.join(f'{item:<10}' for item in ip)}\n")
-
+    f.write("{:<10} {:<20}\n".format(model_name, ip[4]))
     
 def arrange_output(system_name, fname):
     filepath = Path(outdir+'/'+fname)
