@@ -6,18 +6,24 @@
    - check that the lcls-lattice-dev conda environment is active, which can be generated from lcls-lattice `environment.yml`
    - set MAD8_TO_BMAD to the location of the mad8_to_bmad.py script from the bmad_ecosystem
       - Using dist_source_me is discouraged, as it can cause the wrong libraries to be used by pytao because it results in a mixed conda / bmad repo environment.
+      - e.g. `export MAD8_TO_BMAD=~/DATA/forks/bmad-ecosystem/util_programs/mad_to_bmad/mad8_to_bmad.py`
 3. Run $LCLS_LATTICE/bmad/conversion/slac_to_bmad.py
-4. Check if beginning twiss in `bmad/master/gunb/beginning_BEGGUNB.bmad` need to be updated from BX0, AX0, etc. in `mad/LCLS2sc_master.xsif`
-5. Rematch SC ENDL1B using sc_sxr/tao.init q_L1[2:5] and L1[1:6].  L1 data updated from ENDL1B in mad/SC_SXR_GUN_CI
+4. Fix formatting of `SETK2scLEI.bmad`.  Run `git diff bmad/master/SETK2scLEI.bmad`.
+5. Comment out `e0` and `ei` definitions in `LCLS2sc_master.bmad`.  These are set elsewhere.
+6. Comment out `fracl1` and `fracl1lei` in CM_SWAVE.bmad.  These are set elsewhere.
+7. Comment out `lhhnum` in INJ.bmad.  This is set elsewhere.
+8. Compare QA and QE settings in Bmad cu_sxr.lat.bmad and cu_hxr.lat.bmad files to mad/LCLS2cu.xsif.
+9. In IHJ.bmad replace `emass` with `m_electron`
+10. Check if beginning twiss in `mad/LCLS2sc_master.xsif` have been updated.  If so, `bmad/master/gunb/beginning_BEGGUNB.bmad` needs to be updated with new BX0, AX0, etc.
+11. Rematch SC ENDL1B using sc_sxr/tao.init q_L1[2:5] and L1[1:6].  L1 data updated from ENDL1B in mad/SC_SXR_GUN_CI
    - Store the updated QC011, QC012, QCM02, and QCM03 settings in `bmad/master/sc/sc_linac_settings.bmad`
-7. Manually update `CuH_SC_QUADS.bmad` and `CuS_SC_QUADS.bmad` from `mad/LCLS2cu_main.mad8`
-8. from `$LCLS_LATTICE` run `pytest`
-9. Update plots
-   - python/scripts/artifacts/make_bmad_plots.py
+11. If `mad/LCLS2cu_main.mad8` has been updated, manually update `CuH_SC_QUADS.bmad` and `CuS_SC_QUADS.bmad`.
+12. from `$LCLS_LATTICE` run `pytest`
+13. Update plots
+   - ./python/scripts/artifacts/make_bmad_plots.py
+   - ./python/scripts/artifacts/make_mad_plots.py
+   - ./python/scripts/artifacts/residuals.py
    - mv beta_*.png docs/plots
-   - python/scripts/artifacts/make_mad_plots.py
-   - mv beta_*.png docs/plots
-   - python/scripts/artifacts/residuals.py
    - mv residual_*.png docs/plots
 
 # Update element devices
@@ -45,11 +51,15 @@ To be done after the Oracle database is updated by the database group.
 6. Update prod using zip of release at `lcls-srv01:/usr/local/lcls/model/lattice`
    - Update the `/usr/local/lcls/model/lattice/current` link to point to the new release.
 
-# Make oracle upload files and docs
+# Make oracle upload files, docs, and lines file
 Do this from s3df `/sdf/group/ad/sw/scm/repos/optics/lcls-lattice`
 1. `cd oracle_upload`
 2. Edit makefile OPTICS stamp
 3. `make -B`
+4. `make stage`
+5. `make install_docs`
+  - check that web page is updated `https://s3df.slac.stanford.edu/data/ad/model/lcls.html`
+7. `make install_lines`
 
 # Make Oracle Upload files (depricated.  use bmad now)
 1. In the mad directory, uncomment the call to `makeSymbols` from `LCLS2cu_main.mad8` and `LCLS2sc_main.mad8`.
@@ -69,11 +79,12 @@ To be done after the Oracle database is updated by the the database group.
 1. Log onto sdfiana16
 2. `module load conda`
 3. `conda activate oracle-conn`
-4. `cd /sdf/group/ad/sw/scm/repos/optics/lcls-lattice/mad`
-5. execute `../python/scripts/oracle_upload/elementdevices.py`
+4. `cd /sdf/group/ad/sw/scm/repos/optics/lcls-lattice/oracle_upload`
+5. execute `../python/scripts/oracle_upload/surveyDataTao.py`
+6. execute `../python/scripts/oracle_upload/elementdevices_bmad.py`
    - Connects to oracle database to generate element devices files
-6. make -f makefile -B INSTALLDIR=22SEP2025s install
-   - replace 22SEP2025s with latest release name in DDMMMYYYYs format
+7. make -f makefile -B install
+   - replace DDMMMYYYs with latest release name
    - lattice files and lines files put into `/sdf/data/ad/public_html/model/output/lcls/mad/`
    - Lattice description published here:  https://s3df.slac.stanford.edu/data/ad/model/lcls.html
 

@@ -1,6 +1,6 @@
   TITLE, "AD_ACCEL: copper linac"
 
-! *** OPTICS=AD_ACCEL-01JUN2026s ***
+! *** OPTICS=AD_ACCEL-09DEC2026s ***
 
   OPTION, -ECHO, INFO, WARN, VERIFY
   ASSIGN, ECHO="LCLS2cu.echo"
@@ -191,47 +191,46 @@
 
 ! ==============================================================================
 ! SUBROUTINEs (only used by makeMatlabModel)
+! NOTE: model_parseMAD.m doesn't allow SUBROUTINE calls within SUBROUTINEs
 ! ------------------------------------------------------------------------------
 
-  COMMENT
+ !SETK2cuS : SUBROUTINE !for LCLS2cuS
+ !
+ !!                    Cu               SC
+ !!              ---------------  ---------------
+ !  SET, KQBP33, -0.644142160697 !-0.372473815777
+ !  SET, KQBP34,  0.600052518649 ! 0.549116661002
+ !  SET, KQDBL1, -1.09640063131  !-0.050435325198
+ !  SET, KQDBL2,  0.667399291356 !-0.559283770709
+ !  SET, KQDL11,  0.360448943008 ! 0.424676241757
+ !  SET, KQUM1B,  0.892065117003 ! 0.891158756438
+ !  SET, KQUM2B, -0.83281093132  !-0.83167364172 
+ !  SET, KQUM3B,  0.699781003222 ! 0.700133424306
+ !  SET, KQUM4B, -0.732376707029 !-0.73391136139 
+ !  SET, KQSX47, -1.515397226578 !-1.515252836754
+ !  SET, KQUE1B,  0.321355153195 ! 0.321368183744
+ !ENDSUBROUTINE
 
-    SETK2cuH : SUBROUTINE !for LCLS2cuH
-
-    ! set quad strengths for 8 GeV Cu-linac beam to DMPH
-
-      SET, KQ50Q3,  0.384840836193
-      SET, KQ4,    -0.219396715005
-      SET, KQ5,     0.165708852387
-      SET, KQ6,    -0.11356910147 
-      SET, KQA0,    0.109210100871
-    !                     Cu               SC
-    !              ---------------  ---------------
-      SET, KQUM1,   0.270162424011 ! 0.270162424021
-      SET, KQUM2,  -0.268570675719 !-0.2685706757  
-      SET, KQUM3,   0.279944439325 ! 0.279944439407
-      SET, KQUM4,  -0.248916368979 !-0.248916368758 
-    ENDSUBROUTINE
-
-    SETK2cuS : SUBROUTINE !for LCLS2cuS
-
-    ! set quad strengths for 8 GeV Cu-linac beam to DMPS
-
-    !                     Cu               SC
-    !              ---------------  ---------------
-      SET, KQBP33, -0.644538157053 !-0.372473815777
-      SET, KQBP34,  0.597475524331 ! 0.549116661002
-      SET, KQDBL1, -1.080108740787 !-0.050435325198
-      SET, KQDBL2,  0.639673976657 !-0.559283770709
-      SET, KQDL11,  0.359471462077 ! 0.424676241757
-      SET, KQUM1B,  0.870315784963 ! 0.869377269121
-      SET, KQUM2B, -0.773308111681 !-0.772006115975
-      SET, KQUM3B,  0.687839254866 ! 0.687923619093
-      SET, KQUM4B, -0.754692806229 !-0.755990352295
-      SET, KQSX47, -1.450527456458 !-1.45061403166
-      SET, KQUE1B,  0.320411045417 ! 0.320428735099
-    ENDSUBROUTINE
-
-  ENDCOMMENT
+ !SETK2cuH : SUBROUTINE !for LCLS2cuH
+ !
+ !!                     Cu              SC
+ !!              ---------------  ---------------
+ !  SET, KQ50Q3,  0.384840836193 ! 0.437311589216
+ !  SET, KQ4,    -0.219196252873 !-0.218085016047
+ !  SET, KQ5,     0.164663433346 ! 0.110628878929
+ !  SET, KQ6,    -0.113414932902 !-0.106093889597
+ !  SET, KQA0,    0.10840576425  ! 0.096140999825
+ !  SET, KQEM1,  -0.390827735988 !-0.390828157152
+ !  SET, KQEM2,   0.432215708142 ! 0.432215881788
+ !  SET, KQEM3,  -0.593433950372 !-0.593433627554
+ !  SET, KQEM4,   0.420485259232 ! 0.420485128461
+ !  SET, KQUM1,   0.270162407638 ! 0.270162423691
+ !  SET, KQUM2,  -0.268570186285 !-0.268570675576
+ !  SET, KQUM3,   0.279943504357 ! 0.279944439499
+ !  SET, KQUM4,  -0.248916019591 !-0.248916368738
+ !  SET, KQHX46, -1.734624260269 ! 1.734624260269
+ !  SET, KQUE1,   0.168949125077 ! 0.168949125077
+ !ENDSUBROUTINE
 
 ! ==============================================================================
 ! for testing the online Matlab model
@@ -474,6 +473,23 @@
 
 ! ------------------------------------------------------------------------------
 
+! SXR
+
+ !COMMENT
+    ASSIGN, PRINT="BSY-LCLS2cuS.print"
+    BEAM, ENERGY=Ef
+    SET, SETCUS, CUSON   !pulsed
+   !SET, SETCUS, CUSONDC !DC
+   !VALUE, PULSED,DCMODE
+    CALL, FILENAME="SETK2cuS.xsif"
+    USE, BSYLTUS
+    PRINT, FULL
+    SURVEY, X0=Xf, Y0=Yf, Z0=Zf, THETA0=THETAf, PHI0=PHIf, PSI0=PSIf, &
+      TAPE="BSY-LCLS2cuS_survey.tape"
+ !ENDCOMMENT
+
+! ------------------------------------------------------------------------------
+
 ! HXR XTES
 
  !COMMENT
@@ -498,23 +514,6 @@
     PRINT, FULL
     SURVEY, X0=Xf, Y0=Yf, Z0=Zf, THETA0=THETAf, PHI0=PHIf, PSI0=PSIf, &
       TAPE="BSY-LCLS2cuHTXI_survey.tape"
- !ENDCOMMENT
-
-! ------------------------------------------------------------------------------
-
-! SXR
-
- !COMMENT
-    ASSIGN, PRINT="BSY-LCLS2cuS.print"
-    BEAM, ENERGY=Ef
-    SET, SETCUS, CUSON   !pulsed
-   !SET, SETCUS, CUSONDC !DC
-   !VALUE, PULSED,DCMODE
-    CALL, FILENAME="SETK2cuS.xsif"
-    USE, BSYLTUS
-    PRINT, FULL
-    SURVEY, X0=Xf, Y0=Yf, Z0=Zf, THETA0=THETAf, PHI0=PHIf, PSI0=PSIf, &
-      TAPE="BSY-LCLS2cuS_survey.tape"
  !ENDCOMMENT
 
 ! ==============================================================================
